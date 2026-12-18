@@ -2,46 +2,42 @@ import { freaky, nightlife, site, stats } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import { ArrowRight, Instagram, Mail, Phone, WhatsApp } from "@/components/Icons";
 import { BASE, ctaE2 } from "./links";
+import Vinyl from "./Vinyl";
 
 /* ------------------------------------------------------------------ */
 /* Manifest — Siebdruck-Pink, das Problem in einem Satz                */
 /* ------------------------------------------------------------------ */
 export function Manifest() {
   return (
-    <section className="halftone relative overflow-hidden bg-pink py-24 text-pink-ink sm:py-36">
-      <div className="wrap-e2">
-        <Reveal>
-          <p className="tag-e2">{nightlife.eyebrow}</p>
-          <h2 className="mt-6 max-w-6xl font-poster text-[16vw] font-black uppercase leading-[0.82] sm:text-[9rem] lg:text-[11rem]">
-            {nightlife.heading} <span className="font-serif text-[0.8em] font-normal normal-case italic">wird leiser.</span>
-            <br />
-            Wir drehen <span className="font-serif text-[0.8em] font-normal normal-case italic text-white">auf.</span>
-          </h2>
-        </Reveal>
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <p className="text-xl font-medium leading-relaxed sm:text-2xl">{nightlife.body}</p>
+    <>
+      <section className="halftone relative overflow-hidden bg-pink py-32 text-pink-ink sm:py-48">
+        <div className="wrap-e2">
+          <Reveal>
+            <h2 className="max-w-6xl font-poster text-[16vw] font-black uppercase leading-[0.82] sm:text-[9rem] lg:text-[11rem]">
+              {nightlife.heading} <span className="font-serif text-[0.8em] font-normal normal-case italic">wird leiser.</span>
+              <br />
+              Wir drehen <span className="font-serif text-[0.8em] font-normal normal-case italic text-white">auf.</span>
+            </h2>
           </Reveal>
-          <div className="grid gap-6 sm:grid-cols-3 lg:col-span-7">
-            {nightlife.points.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.07} className="rounded-[1.5rem] bg-pink-ink p-6 text-white" >
-                <h3 className="font-poster text-3xl font-black uppercase leading-none">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">{p.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.1} className="mt-16 sm:mt-24 lg:ml-[50%]">
+            <p className="max-w-lg text-xl font-medium leading-relaxed sm:text-2xl">{nightlife.body}</p>
+          </Reveal>
         </div>
-        <Reveal className="mt-16 flex flex-col gap-6 rounded-[2rem] bg-white p-8 text-tar sm:p-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-serif text-4xl italic leading-none sm:text-6xl">{nightlife.solutionHeading}</p>
-            <p className="mt-5 leading-relaxed text-tar/75">{nightlife.solutionBody}</p>
-          </div>
-          <a href={`${BASE}/team`} className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-tar px-6 py-4 text-sm font-bold text-white">
-            Von jung für jung — unser Team <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
-        </Reveal>
-      </div>
-    </section>
+      </section>
+
+      {/* Die Antwort — ruhig, viel Luft */}
+      <section className="bg-tar py-32 text-white sm:py-48">
+        <div className="wrap-e2 text-center">
+          <Reveal>
+            <p className="font-serif text-5xl italic leading-tight sm:text-7xl lg:text-8xl">{nightlife.solutionHeading}</p>
+            <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-white/70">{nightlife.solutionBody}</p>
+            <a href={`${BASE}/team`} className="group mt-12 inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-4 text-sm font-bold hover:border-white">
+              Von jung für jung — unser Team <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -50,32 +46,26 @@ export function Manifest() {
 /* ------------------------------------------------------------------ */
 export function PosterWall() {
   return (
-    <section className="relative overflow-hidden bg-[#141416] py-24 text-white sm:py-36">
+    <section className="relative overflow-hidden bg-[#141416] py-32 text-white sm:py-48">
       <div className="wrap-e2">
-        <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Reveal>
           <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-[9rem]">
             Unsere <span className="font-serif font-normal normal-case italic text-pink">Formate</span>
           </h2>
-          <p className="max-w-md text-white/70">
-            Marken statt Partys von der Stange — jedes Format mit eigenem Look, eigener Crowd und eigenem
-            Marketing.
-          </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3 md:gap-6">
+        <div className="mt-20 grid gap-8 md:grid-cols-3 md:gap-6">
           {/* FREAKY */}
           <a href={`${BASE}/freaky`} className="group block -rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-black shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/v2/freaky/l1.jpg" alt="FREAKY Crowd" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/40" />
-              <div className="absolute inset-x-0 top-0 flex justify-between p-5">
+              <div className="absolute inset-x-0 top-0 p-5">
                 <span className="tag-e2 rounded-full bg-freaky px-3 py-1 text-black">Nightlife</span>
-                <span className="tag-e2 text-white/80">Hiphop · Reggaeton</span>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="font-poster text-8xl font-black uppercase leading-[0.8]">Freaky</p>
-                <p className="mt-3 text-sm text-white/80">{freaky.hook}</p>
               </div>
             </div>
           </a>
@@ -87,7 +77,6 @@ export function PosterWall() {
               <div className="absolute inset-x-0 bottom-0 p-6 text-sunset-ink">
                 <span className="tag-e2 rounded-full bg-sunset px-3 py-1 text-sunset-ink">Open Air</span>
                 <p className="mt-3 font-poster text-8xl font-black uppercase leading-[0.8]">Sovu</p>
-                <p className="mt-2 text-sm">Day to Night · House · Electronic</p>
               </div>
             </div>
           </a>
@@ -98,7 +87,6 @@ export function PosterWall() {
               <div>
                 <p className="font-poster text-8xl font-black uppercase leading-[0.8] text-white/90">Saucy</p>
                 <p className="mt-3 font-serif text-3xl italic text-pink">kommt bald.</p>
-                <p className="mt-3 text-sm text-white/60">Folge uns auf Instagram, dort erfährst du es zuerst.</p>
               </div>
             </div>
           </div>
@@ -121,7 +109,7 @@ export function Scoreboard() {
     { value: `${stats[3].to}`, label: stats[3].label },
   ];
   return (
-    <section className="bg-tar py-20 text-white sm:py-28">
+    <section className="bg-tar py-28 text-white sm:py-40">
       <div className="wrap-e2">
         <p className="tag-e2 text-white/50">Reichweite, die spricht</p>
         <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-white/10 lg:grid-cols-4">
@@ -148,11 +136,10 @@ const STRIPS = [
 
 export function PhotoBooth() {
   return (
-    <section className="relative overflow-hidden bg-[#f1eef2] py-24 text-tar sm:py-32">
+    <section className="relative overflow-hidden bg-[#f1eef2] py-32 text-tar sm:py-48">
       <div className="wrap-e2 grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="min-w-0 lg:col-span-4">
-          <p className="tag-e2 text-tar/60">Galerie</p>
-          <h2 className="mt-4 font-poster text-[15vw] font-black uppercase leading-[0.82] sm:text-8xl">
+          <h2 className="font-poster text-[15vw] font-black uppercase leading-[0.82] sm:text-8xl">
             Echte <span className="font-serif font-normal normal-case italic text-pink">Momente.</span>
             <br />
             Keine Inszenierung.
@@ -187,20 +174,16 @@ export function PhotoBooth() {
 /* ------------------------------------------------------------------ */
 export function BuildTeaser() {
   return (
-    <section className="bg-[#f1eef2] pb-24 text-tar sm:pb-32">
+    <section className="bg-[#f1eef2] pb-32 text-tar sm:pb-48">
       <div className="wrap-e2">
         <a href={ctaE2.href} className="group relative block overflow-hidden rounded-[2.5rem] bg-tar p-8 text-white sm:p-14">
           <div className="halftone absolute inset-0 opacity-30" />
           <div className="relative grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="tag-e2 text-pink">Neu · in 2 Minuten</p>
+              <p className="font-serif text-2xl italic text-pink">in zwei Minuten</p>
               <h2 className="mt-4 font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">
                 Bau dir deine <span className="font-serif font-normal normal-case italic text-pink">Nacht.</span>
               </h2>
-              <p className="mt-5 max-w-xl text-white/70">
-                Format wählen, Extras dazuklicken, Eckdaten rein — und wir bekommen deine Anfrage fix und fertig
-                per WhatsApp oder E-Mail.
-              </p>
             </div>
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-pink transition-transform duration-300 group-hover:rotate-[-45deg] lg:col-span-2 lg:col-start-11 lg:h-28 lg:w-28 lg:justify-self-end">
               <ArrowRight className="h-8 w-8" />
@@ -222,29 +205,30 @@ export function ContactBig() {
     { label: "E-Mail", value: site.contact.email, href: `mailto:${site.contact.email}`, Icon: Mail, ext: false },
   ];
   return (
-    <section id="kontakt" className="bg-pink py-24 text-pink-ink sm:py-32">
-      <div className="wrap-e2">
-        <p className="tag-e2">Kontakt</p>
-        <h2 className="mt-4 font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">
+    <section id="kontakt" className="bg-pink py-32 text-pink-ink sm:py-44">
+      <div className="wrap-e2 grid items-center gap-16 lg:grid-cols-12">
+       <div className="lg:col-span-7">
+        <h2 className="max-w-4xl font-poster text-6xl font-black uppercase leading-[0.85] sm:text-7xl">
           Lass uns deine Nacht <span className="font-serif font-normal normal-case italic text-white">unvergesslich</span> machen.
         </h2>
-        <ul className="mt-14">
+        <ul className="mt-20 max-w-3xl">
           {rows.map(({ label, value, href, Icon, ext }) => (
             <li key={label} className="border-t-2 border-pink-ink last:border-b-2">
               <a
                 href={href}
                 {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-pink-ink hover:text-white sm:py-7 sm:hover:px-6"
+                className="group flex items-center justify-between gap-4 py-4 transition-all hover:bg-pink-ink hover:px-5 hover:text-white sm:py-5"
               >
-                <span className="flex items-center gap-4 font-poster text-5xl font-black uppercase leading-none sm:text-8xl">
-                  <Icon className="h-7 w-7 shrink-0 sm:h-10 sm:w-10" /> {label}
+                <span className="flex items-center gap-4 font-poster text-4xl font-black uppercase leading-none sm:text-5xl">
+                  <Icon className="h-6 w-6 shrink-0" /> {label}
                 </span>
                 <span className="hidden text-right text-sm font-semibold sm:block">{value}</span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm">{site.contact.region} · Per WhatsApp meist innerhalb weniger Stunden.</p>
+       </div>
+        <Vinyl className="mx-auto w-[70vw] max-w-[26rem] lg:col-span-4 lg:col-start-9 lg:w-full" />
       </div>
     </section>
   );

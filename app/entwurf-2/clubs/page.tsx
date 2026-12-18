@@ -122,7 +122,7 @@ export default function ClubsPage() {
         />
 
         {/* Wo FREAKY schon lief */}
-        <section className="py-24 sm:py-32">
+        <section className="py-32 sm:py-44">
           <div className="wrap-e2">
             <p className="tag-e2 text-pink">Referenzen</p>
             <h2 className="mt-3 font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">
@@ -139,7 +139,7 @@ export default function ClubsPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-white/10 py-24 sm:py-32">
+        <section className="border-t border-white/10 py-32 sm:py-44">
           <div className="wrap-e2 grid gap-12 lg:grid-cols-12">
             <h2 className="font-poster text-6xl font-black uppercase leading-[0.85] sm:text-7xl lg:col-span-4">
               Fragen von <span className="font-serif font-normal normal-case italic text-pink">Clubs.</span>
@@ -159,7 +159,7 @@ export default function ClubsPage() {
         </section>
 
         {/* CTA */}
-        <section className="pb-24 sm:pb-32">
+        <section className="pb-32 sm:pb-44">
           <div className="wrap-e2">
             <a href={`${ctaE2.href}?fuer=club`} className="group flex flex-col justify-between gap-8 rounded-[2.5rem] bg-pink p-8 text-pink-ink sm:flex-row sm:items-end sm:p-14">
               <h2 className="font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">

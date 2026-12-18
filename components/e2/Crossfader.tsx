@@ -71,10 +71,7 @@ export default function Crossfader() {
         </h1>
 
         <div className="mt-6 grid items-end gap-6 md:grid-cols-[1fr_auto_1fr]">
-          <p className="max-w-sm text-sm leading-relaxed text-white/85 sm:text-base">
-            Fertige Event-Konzepte mit eigenem Charakter und eigener Community. Schieb den Fader — von der
-            Nacht in den Tag.
-          </p>
+          <p className="font-serif text-2xl italic text-white/90 sm:text-3xl">Schieb den Fader.</p>
 
           {/* Der Fader */}
           <div className="flex flex-col items-center gap-2 rounded-2xl bg-black/55 px-5 pb-3 pt-4 backdrop-blur-md">

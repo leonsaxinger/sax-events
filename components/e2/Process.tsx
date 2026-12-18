@@ -50,8 +50,8 @@ export default function Process({
   const card = { dark: "bg-white/[0.06] text-white", pink: "bg-white text-tar", sunset: "bg-sunset-paper text-sunset-ink" }[tone];
 
   return (
-    <section ref={outer} className={`relative ${bg}`} style={pin ? { height: `${steps.length * 55 + 60}vh` } : undefined}>
-      <div className={pin ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : "py-24"}>
+    <section ref={outer} className={`relative ${bg}`} style={pin ? { height: `${steps.length * 38 + 50}vh` } : undefined}>
+      <div className={pin ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : "py-32"}>
         <div className="wrap-e2">
           <p className="tag-e2 opacity-70">{eyebrow}</p>
           <h2 className="mt-3 font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">{title}</h2>

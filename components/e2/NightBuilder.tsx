@@ -176,7 +176,15 @@ export default function NightBuilder() {
       <aside className="lg:col-span-4 lg:col-start-9">
         <div className="lg:sticky lg:top-28">
           <div className="ticket overflow-hidden rounded-[1.25rem] bg-white text-tar">
-            <div className="bg-pink px-6 py-5 text-white">
+            <div className="relative bg-pink px-6 py-5 text-white">
+              <span
+                aria-hidden={!ready}
+                className={`absolute right-4 top-4 rotate-[-12deg] rounded-md border-[3px] border-white px-2.5 py-1 font-poster text-2xl font-black uppercase transition-all duration-500 ${
+                  ready ? "scale-100 opacity-100" : "scale-150 opacity-0"
+                }`}
+              >
+                Bereit ✓
+              </span>
               <p className="tag-e2 opacity-80">Deine Nacht</p>
               <p className="font-poster text-5xl font-black uppercase leading-none">{format || "Format ?"}</p>
             </div>

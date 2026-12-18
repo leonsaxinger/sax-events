@@ -12,6 +12,14 @@ export const processSteps: Step[] = [
   { title: "Recap", text: "Fotos und Clips von der Nacht halten die Community warm — damit sie beim nächsten Mal wiederkommt." },
 ];
 
+/* Kurzfassung für die Startseite — vier Schritte */
+export const processShort: Step[] = [
+  { title: "Anfrage", text: "Kurz per WhatsApp oder über „Nacht bauen“ — Antwort meist in wenigen Stunden." },
+  { title: "Konzept & Content", text: "Format, Look und rund 10 Creatives vorab." },
+  { title: "Promo", text: "100+ Posts auf Instagram & TikTok." },
+  { title: "Die Nacht", text: "Showacts, Crew, Animation — alles aus einer Hand." },
+];
+
 /* Was Clubs & Locations bekommen */
 export const clubGets = [
   { title: "Ein fertiges Format", text: "Eine Marke mit eigenem Look und eigener Crowd statt einer Party von der Stange." },

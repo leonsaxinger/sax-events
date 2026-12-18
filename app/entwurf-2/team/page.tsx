@@ -58,7 +58,7 @@ export default function TeamE2() {
           </Reveal>
         </section>
 
-        <section className="wrap-e2 py-24 sm:py-32">
+        <section className="wrap-e2 py-32 sm:py-44">
           <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">
             Drei Bereiche, <span className="font-serif font-normal normal-case italic text-pink">ein Ziel.</span>
           </h2>
@@ -78,7 +78,7 @@ export default function TeamE2() {
           </div>
         </section>
 
-        <section className="wrap-e2 pb-24 sm:pb-32">
+        <section className="wrap-e2 pb-32 sm:pb-44">
           <a href={`${BASE}#kontakt`} className="group flex flex-col justify-between gap-8 rounded-[2.5rem] border-2 border-pink p-8 sm:flex-row sm:items-end sm:p-14">
             <div>
               <h2 className="font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">

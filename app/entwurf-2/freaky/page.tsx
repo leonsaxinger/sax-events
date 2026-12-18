@@ -53,7 +53,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Free Specials — gestempelte Karten */}
-        <section className="py-24 sm:py-32">
+        <section className="py-32 sm:py-44">
           <div className="wrap-e2">
             <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">
@@ -78,7 +78,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Zahlen + Bild */}
-        <section className="pb-24 sm:pb-32">
+        <section className="pb-32 sm:pb-44">
           <div className="wrap-e2 grid gap-6 lg:grid-cols-12">
             <Reveal className="min-w-0 overflow-hidden rounded-[1.75rem] lg:col-span-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -116,7 +116,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Flyer-Stapel */}
-        <section className="py-24 sm:py-32">
+        <section className="py-32 sm:py-44">
           <div className="wrap-e2">
             <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">
               Jede Edition, <span className="font-serif font-normal normal-case italic text-freaky">ihr Flyer.</span>
@@ -132,7 +132,7 @@ export default function FreakyE2() {
                     src={f.src}
                     alt={f.alt}
                     loading="lazy"
-                    className="-mx-10 aspect-[4/5] w-[38vw] max-w-[15rem] rounded-xl object-cover shadow-2xl transition-transform duration-500 sm:-mx-14 group-hover:mx-1 group-hover:!rotate-0"
+                    className="-mx-10 aspect-[4/5] w-[38vw] max-w-[15rem] rounded-xl object-cover shadow-2xl transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:-mx-14 group-hover:mx-1 group-hover:!rotate-0"
                     style={{ transform: `rotate(${d * 6}deg) translateY(${Math.abs(d) * 12}px)`, zIndex: 10 - Math.abs(Math.round(d)) }}
                   />
                 );
@@ -143,7 +143,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Clubs */}
-        <section className="border-t border-white/10 py-24 sm:py-32">
+        <section className="border-t border-white/10 py-32 sm:py-44">
           <div className="wrap-e2">
             <p className="tag-e2 text-freaky">Wo FREAKY läuft</p>
             <ul className="mt-8">
@@ -158,7 +158,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Galerie */}
-        <section className="pb-24 sm:pb-32">
+        <section className="pb-32 sm:pb-44">
           <div className="wrap-e2 columns-2 gap-3 lg:columns-4">
             {freaky.gallery.map((src, i) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -168,7 +168,7 @@ export default function FreakyE2() {
         </section>
 
         {/* Schluss */}
-        <section className="pb-24 sm:pb-32">
+        <section className="pb-32 sm:pb-44">
           <div className="wrap-e2">
             <div className="flex flex-col items-start justify-between gap-8 rounded-[2.5rem] border-2 border-freaky p-8 sm:flex-row sm:items-end sm:p-14">
               <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">

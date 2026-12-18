@@ -69,7 +69,7 @@ export default function OfficeE2() {
         </section>
 
         {/* Räume */}
-        <section className="wrap-e2 py-24 sm:py-32">
+        <section className="wrap-e2 py-32 sm:py-44">
           <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">
             Alles unter <span className="font-serif font-normal normal-case italic text-pink">einem Dach.</span>
           </h2>
@@ -90,7 +90,7 @@ export default function OfficeE2() {
 
         <OfficeForm />
 
-        <section className="wrap-e2 pb-24 sm:pb-32">
+        <section className="wrap-e2 pb-32 sm:pb-44">
           <div className="grid gap-6 rounded-[2rem] bg-white p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <h2 className="font-poster text-6xl font-black uppercase leading-[0.85]">{office.location}</h2>

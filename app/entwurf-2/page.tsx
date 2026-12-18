@@ -4,7 +4,7 @@ import Footer from "@/components/e2/Footer";
 import Crossfader from "@/components/e2/Crossfader";
 import Process from "@/components/e2/Process";
 import { BuildTeaser, ContactBig, Manifest, PhotoBooth, PosterWall, Scoreboard } from "@/components/e2/Sections";
-import { processSteps } from "@/components/e2/content";
+import { processShort } from "@/components/e2/content";
 
 export const metadata: Metadata = {
   title: "Entwurf 2 — SAX-Events",
@@ -26,7 +26,7 @@ export default function Entwurf2Home() {
               Von der Anfrage <span className="font-serif font-normal normal-case italic">bis zur</span> Nacht.
             </>
           }
-          steps={processSteps}
+          steps={processShort}
           tone="dark"
         />
         <Scoreboard />

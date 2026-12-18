@@ -58,7 +58,7 @@ export default function SovuE2() {
         </section>
 
         {/* Säulen */}
-        <section className="py-20 sm:py-28">
+        <section className="py-28 sm:py-40">
           <div className="wrap-e2 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {sovu.pillars.map((p, i) => (
               <Reveal key={p.label} delay={i * 0.06} className="rounded-[1.5rem] bg-white/70 p-7">
@@ -82,7 +82,7 @@ export default function SovuE2() {
         />
 
         {/* Galerie */}
-        <section className="py-24 sm:py-32">
+        <section className="py-32 sm:py-44">
           <div className="wrap-e2">
             <h2 className="font-poster text-7xl font-black uppercase leading-[0.82] sm:text-9xl">
               So fühlt sich <span className="font-serif font-normal normal-case italic text-[#C2410C]">SOVU</span> an.
@@ -122,7 +122,7 @@ export default function SovuE2() {
           </div>
         </section>
 
-        <section className="py-24 sm:py-32">
+        <section className="py-32 sm:py-44">
           <div className="wrap-e2">
             <a href={`${ctaE2.href}?format=SOVU`} className="group block rounded-[2.5rem] bg-sunset p-8 sm:p-14">
               <h2 className="font-poster text-6xl font-black uppercase leading-[0.85] sm:text-8xl">

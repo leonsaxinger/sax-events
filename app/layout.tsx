@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 import Grain from "@/components/Grain";
+import ReviewMode from "@/components/ReviewMode";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,6 +53,8 @@ export default function RootLayout({
         <SmoothScroll />
         <Grain />
         {children}
+        {/* Feedback-Modus nur in der lokalen Vorschau */}
+        {process.env.NODE_ENV !== "production" && <ReviewMode />}
       </body>
     </html>
   );

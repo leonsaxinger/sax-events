@@ -28,3 +28,4 @@ next-env.d.ts
 # raw source assets (große Rohdateien — gehören nicht ins Repo;
 # die web-fertigen Assets liegen in /public)
 /media
+review/

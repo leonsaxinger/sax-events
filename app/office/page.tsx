@@ -36,7 +36,7 @@ export default function OfficePage() {
         <section className="wrap-v2 pb-16 pt-32 sm:pb-24 sm:pt-40">
           <Reveal>
             <p className="label-v2 text-accent-deep">Creative Space · {office.location}</p>
-            <h1 className="mt-5 font-wide text-[15vw] font-black leading-[0.85] wd-50 sm:text-[9rem] lg:text-[11rem]">
+            <h1 className="mt-5 font-wide text-[15vw] font-black leading-[0.85] wd-50 sm:text-[7.5rem] lg:text-[8.5rem]">
               Dein Space für <span className="text-accent wd-125">jede Idee.</span>
             </h1>
           </Reveal>

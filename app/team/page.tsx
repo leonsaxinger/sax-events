@@ -94,10 +94,10 @@ export default function TeamPage() {
               <Reveal
                 key={dep.no}
                 delay={i * 0.08}
-                className="grid gap-4 border-t border-white/10 py-10 text-center last:border-b sm:grid-cols-2 sm:gap-10 sm:text-left"
+                className="grid gap-4 border-t border-white/10 py-10 text-center last:border-b sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center sm:gap-16 sm:text-left"
               >
                 <h3
-                  className={`font-wide text-4xl font-black uppercase leading-none sm:text-right sm:text-5xl ${depColor[dep.accent]} ${
+                  className={`font-wide text-4xl font-black uppercase leading-none sm:text-5xl ${depColor[dep.accent]} ${
                     i % 2 ? "wd-50" : "wd-125"
                   }`}
                 >

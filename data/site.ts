@@ -181,7 +181,6 @@ export const freaky = {
     { src: "/images/v2/flyer/p3.jpg", alt: "FREAKY in der Eventfabrik Graz" },
     { src: "/images/v2/flyer/p6.jpg", alt: "FREAKY Specials" },
     { src: "/images/v2/flyer/p4.jpg", alt: "FREAKY in der Eventfabrik Niklasdorf" },
-    { src: "/images/v2/flyer/p8.jpg", alt: "FREAKY Newcomer-Contest" },
   ],
 };
 

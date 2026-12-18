@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { partners, site, stats } from "@/data/site";
+import { site, stats } from "@/data/site";
 import { ArrowRight, Instagram } from "@/components/Icons";
 
 function Count({ to, decimals, active }: { to: number; decimals: number; active: boolean }) {
@@ -56,12 +56,6 @@ export default function Numbers() {
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
 
-          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
-            <span className="label-v2 text-white/50">Unsere Partner</span>
-            <span className="font-wide text-xl font-bold text-white wd-100 sm:text-2xl">
-              {partners.map((p) => p.name).join(" · ")}
-            </span>
-          </div>
         </div>
       </div>
     </section>

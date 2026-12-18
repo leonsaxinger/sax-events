@@ -65,13 +65,15 @@ export default function Dawn() {
       />
 
       <section id="kontakt" data-slot="Morgengrauen" className="relative bg-dawn pb-24 text-dawn-ink sm:pb-32">
-        <div className="wrap-v2 grid gap-16 lg:grid-cols-12">
+        <div className="wrap-v2">
+          <p className="label-v2 text-accent-deep">Kontakt</p>
+          <h2 className="mt-5 max-w-6xl font-wide text-[11vw] font-black leading-[0.92] wd-100 sm:text-7xl lg:text-[6.5rem]">
+            Lass uns deine Nacht <span className="text-accent wd-75 sm:wd-125">unvergesslich</span> machen.
+          </h2>
+        </div>
+        <div className="wrap-v2 mt-12 grid gap-16 lg:mt-20 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <p className="label-v2 text-accent-deep">Kontakt</p>
-            <h2 className="mt-5 font-wide text-[11vw] font-black leading-[0.92] wd-100 sm:text-7xl">
-              Lass uns deine Nacht <span className="text-accent wd-75 sm:wd-125">unvergesslich</span> machen.
-            </h2>
-            <p className="mt-6 max-w-md font-text text-lg leading-relaxed text-dawn-ink/75">
+            <p className=" max-w-md font-text text-lg leading-relaxed text-dawn-ink/75">
               Erzähl uns kurz, was du planst — wir melden uns schnell mit einem passenden Vorschlag.
             </p>
 
@@ -198,15 +200,16 @@ export default function Dawn() {
           {/* Das Badge-Logo dreht sich langsam wie eine Platte */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo/logo-black.png"
+            src="/logo/logo-white.png"
             alt="SAX-Events Logo"
-            className="hidden h-32 w-32 animate-[spin_24s_linear_infinite] motion-reduce:animate-none lg:block"
+            style={{ filter: "brightness(0)" }}
+            className="hidden h-32 w-32 opacity-85 animate-[spin_24s_linear_infinite] motion-reduce:animate-none lg:block"
           />
         </div>
         <div className="wrap-v2 overflow-hidden" aria-hidden>
           <FitText className="font-wide font-black uppercase leading-[0.8] text-dawn-ink wd-150" fallback="15vw">SAX·EVENTS</FitText>
         </div>
-        <div className="wrap-v2 flex flex-col gap-3 pb-20 pt-6 font-text text-xs text-dawn-ink/60 sm:flex-row sm:justify-between lg:pb-8">
+        <div className="wrap-v2 flex flex-col gap-3 pb-20 pt-6 font-text text-xs text-dawn-ink/60 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. Alle Rechte vorbehalten.</p>
           <div className="flex gap-6">
             <a href="/impressum" className="hover:text-dawn-ink">Impressum</a>

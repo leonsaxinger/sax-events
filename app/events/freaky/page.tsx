@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Nav from "@/components/v2/Nav";
+import Footer from "@/components/v2/Footer";
 import Reveal from "@/components/Reveal";
-import Magnetic from "@/components/Magnetic";
-import StatGrid from "@/components/StatGrid";
-import FreakyHero from "@/components/FreakyHero";
-import { ArrowRight, Instagram as InstagramIcon, Sparkle } from "@/components/Icons";
+import { ArrowRight, Instagram as InstagramIcon } from "@/components/Icons";
 import { freaky } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -14,118 +11,151 @@ export const metadata: Metadata = {
     "FREAKY by SAX-Events — Free Shots, Hiphop & Reggaeton, Show-Momente & Dancers. Let's Go Freaky. Tickets auf TicketHead.",
 };
 
+/* FREAKY: reines Schwarz, Orange aus dem Logo, harte Kanten.
+   Die Free Specials sind die Bühne — gesetzt wie eine Getränkekarte. */
+const nf = new Intl.NumberFormat("de-DE");
+
+function TicketButton({ label }: { label: string }) {
+  return (
+    <a
+      href={freaky.ticketUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="ticket group inline-flex items-center gap-3 bg-freaky px-8 py-4 font-semibold text-black transition-colors hover:bg-white"
+    >
+      {label}
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </a>
+  );
+}
+
 export default function FreakyPage() {
   return (
-    <>
-      <Navbar />
+    <div className="overflow-x-clip bg-black font-text text-white">
+      <Nav />
       <main>
-        {/* ---- Hero (scroll-driven: Logo → Perks → CTA) ---- */}
-        <FreakyHero />
-
-        {/* ---- Story + Stats ---- */}
-        <section className="relative py-24 sm:py-32">
-          <div className="container-x">
-            <Reveal className="max-w-3xl">
-              <p className="eyebrow mb-4 text-accent">Was ist FREAKY?</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                Mehr als eine Party.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-chalk-muted sm:text-xl">
-                {freaky.intro}
-              </p>
-            </Reveal>
-
-            <div className="mt-16">
-              <StatGrid stats={freaky.stats} accent="single" />
+        {/* Hero */}
+        <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={freaky.heroPoster}
+          >
+            <source src={freaky.heroVideo} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black" />
+          <div className="wrap-v2 relative z-10 pb-12 pt-32 sm:pb-16">
+            <h1>
+              <span className="sr-only">FREAKY</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo/freaky-logo.png" alt="" className="-ml-[4%] w-[min(46rem,100%)]" />
+            </h1>
+            <div className="mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+              <div>
+                <p className="font-wide text-3xl font-black wd-125 sm:text-5xl">{freaky.tagline}</p>
+                <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">{freaky.hook}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <TicketButton label="Termine & Tickets" />
+                <a
+                  href={freaky.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border-b border-white/40 pb-1 font-semibold hover:border-freaky hover:text-freaky"
+                >
+                  <InstagramIcon className="h-4 w-4" />@{freaky.instagramHandle}
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ---- Das erwartet dich (Perks / Free Specials) ---- */}
-        <section className="relative py-12 sm:py-16">
-          <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <p className="eyebrow mb-4 text-accent">Das erwartet dich</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                Free Specials &amp; mehr.
-              </h2>
-              <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                {freaky.perks.map((p) => {
-                  const free = p.startsWith("FREE ");
-                  return (
-                    <li key={p} className="flex items-center gap-3">
-                      <Sparkle className="h-5 w-5 shrink-0 text-accent" />
-                      <span className="text-base font-medium text-chalk sm:text-lg">
-                        {free ? (
-                          <>
-                            <span className="font-bold text-accent">FREE</span>
-                            {p.slice(4)}
-                          </>
-                        ) : (
-                          p
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+        {/* Was ist FREAKY + Zahlen */}
+        <section className="wrap-v2 py-24 sm:py-36">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-6">
+              <p className="label-v2 text-freaky">Was ist FREAKY?</p>
+              <h2 className="mt-5 font-wide text-5xl font-black leading-[0.9] wd-75 sm:text-7xl">Mehr als eine Party.</h2>
+              <p className="mt-6 text-lg leading-relaxed text-white/75 sm:text-xl">{freaky.intro}</p>
+              <p className="mt-6 font-wide text-2xl font-bold text-freaky wd-125">{freaky.claim}</p>
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/p-freaky-10.jpg" alt="FREAKY Free Specials" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---- Highlights ---- */}
-        <section className="relative py-12 sm:py-16">
-          <div className="container-x">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow mb-4 text-accent">Highlights</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                Das macht FREAKY aus.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {freaky.features.map((f, i) => (
-                <Reveal
-                  key={f.title}
-                  delay={(i % 4) * 0.08}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-colors duration-300 hover:border-accent/40"
-                >
-                  <span className="font-display text-sm text-accent">
-                    0{i + 1}
+            <div className="lg:col-span-5 lg:col-start-8">
+              {freaky.stats.map((s, i) => (
+                <Reveal key={s.label} delay={i * 0.08} className="flex items-baseline justify-between gap-4 border-t border-white/15 py-5 last:border-b">
+                  <span className="font-wide text-6xl font-black leading-none wd-125 sm:text-7xl">
+                    {nf.format(s.to)}
+                    <span className="text-freaky">{s.suffix}</span>
                   </span>
-                  <h3 className="mt-3 font-display text-2xl uppercase tracking-tight">
-                    {f.title}
-                  </h3>
-                  <p className="mt-2 text-chalk-muted">{f.text}</p>
+                  <span className="label-v2 text-right text-white/60">{s.label}</span>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ---- Aftermovie ---- */}
-        <section className="relative py-24 sm:py-32">
-          <div className="container-x">
-            <Reveal className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow mb-4 justify-center text-accent">Aftermovie</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                Seht es. Spürt es.
+        {/* Free Specials — Getränkekarte */}
+        <section className="relative border-y border-white/10 bg-[#0d0806] py-24 sm:py-32">
+          <div className="wrap-v2 grid gap-14 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="label-v2 text-freaky">Das erwartet dich</p>
+                <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Free Specials &amp; mehr.</h2>
+              </Reveal>
+              <ul className="mt-10">
+                {freaky.perks.map((p, i) => {
+                  const free = p.startsWith("FREE ");
+                  return (
+                    <Reveal as="li" key={p} delay={i * 0.05} className="flex items-baseline gap-4 border-b border-dashed border-white/15 py-4">
+                      <span className={`w-16 shrink-0 font-mono text-xs font-medium ${free ? "text-freaky" : "text-white/40"}`}>
+                        {free ? "FREE" : "LIVE"}
+                      </span>
+                      <span className="font-wide text-xl font-bold wd-100 sm:text-3xl">{free ? p.slice(5) : p}</span>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            </div>
+            <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/p-freaky-10.jpg" alt="FREAKY Free Specials" loading="lazy" className="aspect-[4/5] w-full rotate-[1.5deg] object-cover" />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Highlights */}
+        <section className="wrap-v2 py-24 sm:py-32">
+          <Reveal>
+            <p className="label-v2 text-freaky">Highlights</p>
+            <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Das macht FREAKY aus.</h2>
+          </Reveal>
+          <div className="mt-14 grid border-l border-t border-white/15 sm:grid-cols-2">
+            {freaky.features.map((f, i) => (
+              <Reveal key={f.title} delay={(i % 2) * 0.08} className="group border-b border-r border-white/15 p-7 transition-colors hover:bg-freaky hover:text-black sm:p-10">
+                <h3 className="font-wide text-2xl font-black uppercase wd-125 sm:text-3xl">{f.title}</h3>
+                <p className="mt-3 max-w-sm text-white/70 group-hover:text-black/80">{f.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Aftermovie */}
+        <section className="wrap-v2 pb-24 sm:pb-32">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <p className="label-v2 text-freaky">Aftermovie</p>
+              <h2 className="mt-5 font-wide text-6xl font-black uppercase leading-[0.85] wd-50 sm:text-8xl">
+                Seht es.
+                <br />
+                <span className="text-freaky">Spürt es.</span>
               </h2>
             </Reveal>
-            <Reveal delay={0.1} className="mt-12">
-              <div className="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 shadow-glow-lg">
-                <video
-                  className="h-full w-full object-cover"
-                  controls
-                  playsInline
-                  poster={freaky.aftermoviePoster}
-                >
+            <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-7">
+              <div className="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-[2rem] border-[6px] border-white/10">
+                <video className="h-full w-full object-cover" controls playsInline preload="none" poster={freaky.aftermoviePoster}>
                   <source src={freaky.aftermovie} type="video/mp4" />
                 </video>
               </div>
@@ -133,117 +163,87 @@ export default function FreakyPage() {
           </div>
         </section>
 
-        {/* ---- Locations / Clubs ---- */}
-        <section className="relative py-24 sm:py-32">
-          <div className="container-x">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow mb-4 text-accent">Wo FREAKY läuft</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                Unsere Partner-Clubs.
-              </h2>
-              <p className="mt-5 text-lg text-chalk-muted">
+        {/* Partner-Clubs — Tourplakat */}
+        <section className="border-t border-white/10 py-24 sm:py-32">
+          <div className="wrap-v2">
+            <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <p className="label-v2 text-freaky">Wo FREAKY läuft</p>
+                <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Unsere Partner-Clubs.</h2>
+              </div>
+              <p className="text-lg text-white/70 lg:col-span-4 lg:col-start-9">
                 Termine findest du auf TicketHead oder direkt bei den Clubs.
               </p>
             </Reveal>
-
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <ul className="mt-14">
               {freaky.clubs.map((club, i) => (
-                <Reveal
-                  key={club}
-                  delay={(i % 3) * 0.06}
-                  className="group flex min-h-[7rem] items-center justify-center rounded-2xl border border-white/10 bg-white/[0.025] p-6 text-center transition-colors duration-300 hover:border-accent/40"
-                >
-                  <span className="font-display text-xl uppercase leading-tight tracking-tight text-chalk/80 transition-colors group-hover:text-white sm:text-2xl">
+                <Reveal as="li" key={club} delay={(i % 3) * 0.05} className="group border-t border-white/15 py-4 last:border-b sm:py-5">
+                  <span className={`block font-wide text-[8.5vw] font-black uppercase leading-none transition-colors group-hover:text-freaky sm:text-6xl ${i % 2 ? "wd-50" : "wd-125"}`}>
                     {club}
                   </span>
                 </Reveal>
               ))}
-            </div>
+            </ul>
+            <Reveal className="mt-12">
+              <TicketButton label="Termine & Tickets" />
+            </Reveal>
+          </div>
+        </section>
 
-            <Reveal delay={0.15} className="mt-12 flex justify-center">
-              <Magnetic>
+        {/* Galerie */}
+        <section className="wrap-v2 pb-24 sm:pb-32">
+          <Reveal>
+            <p className="label-v2 text-freaky">Impressionen</p>
+            <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">So sieht FREAKY aus.</h2>
+          </Reveal>
+          <div className="mt-12 columns-2 gap-2 sm:gap-3 lg:columns-4">
+            {freaky.gallery.map((src, i) => (
+              <Reveal key={src} delay={(i % 4) * 0.05} className="mb-2 break-inside-avoid sm:mb-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt="FREAKY"
+                  loading="lazy"
+                  className={`w-full object-cover ${i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"}`}
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Schluss */}
+        <section className="relative overflow-hidden bg-freaky py-24 text-black sm:py-32">
+          <div className="wrap-v2 text-center">
+            <Reveal>
+              <h2 className="font-wide text-[15vw] font-black uppercase leading-[0.85] wd-125 sm:text-[9rem]">
+                Let&apos;s Go
+                <br />
+                Freaky.
+              </h2>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a
                   href={freaky.ticketUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-glow transition-all duration-200 hover:bg-accent-bright hover:shadow-glow-lg"
+                  className="ticket group inline-flex items-center gap-3 bg-black px-8 py-4 font-semibold text-white transition-colors hover:bg-accent"
                 >
-                  Termine & Tickets
-                  <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
+                  Tickets sichern
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
-              </Magnetic>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---- Gallery ---- */}
-        <section className="relative py-12 pb-24 sm:pb-32">
-          <div className="container-x">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow mb-4 text-accent">Impressionen</p>
-              <h2 className="font-display text-4xl uppercase leading-[0.95] tracking-tight sm:text-5xl">
-                So sieht FREAKY aus.
-              </h2>
-            </Reveal>
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {freaky.gallery.map((src, i) => (
-                <Reveal
-                  key={src}
-                  delay={(i % 4) * 0.05}
-                  className={`relative overflow-hidden rounded-2xl border border-white/10 ${
-                    i % 5 === 0 ? "row-span-2 aspect-[3/4]" : "aspect-square"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt="FREAKY"
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---- Final CTA ---- */}
-        <section className="relative overflow-hidden py-24 sm:py-32">
-          <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-[44rem] -translate-x-1/2 -translate-y-1/2"
-            style={{ background: "radial-gradient(ellipse, rgba(224,33,138,0.22), transparent 70%)" }}
-          />
-          <div className="container-x relative text-center">
-            <Reveal>
-              <h2 className="font-display text-5xl uppercase leading-[0.9] tracking-tight sm:text-7xl">
-                Let&apos;s Go <span className="text-accent">Freaky.</span>
-              </h2>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                <Magnetic>
-                  <a
-                    href={freaky.ticketUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-glow transition-all duration-200 hover:bg-accent-bright hover:shadow-glow-lg"
-                  >
-                    Tickets sichern
-                    <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </a>
-                </Magnetic>
                 <a
                   href={freaky.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/10 px-7 py-4 font-semibold text-chalk transition-colors hover:border-white/30 hover:bg-white/20"
+                  className="inline-flex items-center gap-2 border-b border-black/50 pb-1 font-semibold"
                 >
-                  <InstagramIcon className="h-5 w-5" />@{freaky.instagramHandle}
+                  <InstagramIcon className="h-4 w-4" />@{freaky.instagramHandle}
                 </a>
               </div>
             </Reveal>
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <Footer sky />
+    </div>
   );
 }

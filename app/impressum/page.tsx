@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Nav from "@/components/v2/Nav";
+import Footer from "@/components/v2/Footer";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -10,17 +10,17 @@ export const metadata: Metadata = {
 
 export default function ImpressumPage() {
   return (
-    <>
-      <Navbar />
+    <div className="overflow-x-clip bg-night font-text text-white">
+      <Nav />
       <main className="pt-32 sm:pt-40">
-        <section className="container-x pb-24 sm:pb-32">
-          <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">
+        <section className="wrap-v2 pb-24 sm:pb-32">
+          <h1 className="font-wide text-6xl font-black leading-[0.9] wd-50 sm:text-8xl">
             Impressum
           </h1>
 
-          <div className="mt-10 max-w-2xl space-y-8 text-chalk-muted">
+          <div className="mt-10 max-w-2xl space-y-8 text-white/75">
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Medieninhaber &amp; für den Inhalt verantwortlich
               </h2>
               <p className="mt-3 leading-relaxed">
@@ -31,7 +31,7 @@ export default function ImpressumPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Kontakt
               </h2>
               <p className="mt-3 leading-relaxed">
@@ -48,7 +48,7 @@ export default function ImpressumPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Unternehmensgegenstand
               </h2>
               <p className="mt-3 leading-relaxed">
@@ -60,7 +60,7 @@ export default function ImpressumPage() {
             {/* TODO: Falls vorhanden ergänzen: UID-Nummer, Gewerbeberechtigung,
                 Mitgliedschaften (WKO), zuständige Behörde. */}
 
-            <p className="text-sm text-chalk-dim">
+            <p className="text-sm text-white/50">
               Hinweis: Dieses Impressum ist eine Grundlage und sollte vor
               Veröffentlichung rechtlich geprüft und ggf. um UID, Gewerbeangaben
               etc. ergänzt werden.
@@ -68,7 +68,7 @@ export default function ImpressumPage() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <Footer sky />
+    </div>
   );
 }

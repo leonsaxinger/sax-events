@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Nav from "@/components/v2/Nav";
+import Footer from "@/components/v2/Footer";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 
 export default function DatenschutzPage() {
   return (
-    <>
-      <Navbar />
+    <div className="overflow-x-clip bg-night font-text text-white">
+      <Nav />
       <main className="pt-32 sm:pt-40">
-        <section className="container-x pb-24 sm:pb-32">
-          <h1 className="font-display text-5xl uppercase tracking-tight sm:text-6xl">
+        <section className="wrap-v2 pb-24 sm:pb-32">
+          <h1 className="font-wide text-6xl font-black leading-[0.9] wd-50 sm:text-8xl">
             Datenschutz
           </h1>
 
-          <div className="mt-10 max-w-2xl space-y-8 leading-relaxed text-chalk-muted">
+          <div className="mt-10 max-w-2xl space-y-8 leading-relaxed text-white/75">
             <p>
               Der Schutz deiner persönlichen Daten ist uns wichtig. Wir
               verarbeiten deine Daten ausschließlich auf Grundlage der
@@ -26,7 +26,7 @@ export default function DatenschutzPage() {
             </p>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Verantwortlich
               </h2>
               <p className="mt-3">
@@ -37,7 +37,7 @@ export default function DatenschutzPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Kontaktaufnahme
               </h2>
               <p className="mt-3">
@@ -50,7 +50,7 @@ export default function DatenschutzPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Externe Links &amp; Social Media
               </h2>
               <p className="mt-3">
@@ -62,7 +62,7 @@ export default function DatenschutzPage() {
             </div>
 
             <div>
-              <h2 className="font-display text-xl uppercase tracking-tight text-chalk">
+              <h2 className="label-v2 text-accent">
                 Deine Rechte
               </h2>
               <p className="mt-3">
@@ -72,7 +72,7 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            <p className="text-sm text-chalk-dim">
+            <p className="text-sm text-white/50">
               Hinweis: Diese Datenschutzerklärung ist eine Grundlage und sollte
               vor Veröffentlichung rechtlich geprüft werden — insbesondere wenn
               später Tracking, Analytics oder eingebettete Feeds ergänzt werden.
@@ -80,7 +80,7 @@ export default function DatenschutzPage() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+      <Footer sky />
+    </div>
   );
 }

@@ -21,6 +21,11 @@ const config: Config = {
           bright: "#FF3DA0", // hover / glow
           deep: "#A8155F", // pressed / shadows
         },
+        // Redesign v2 — "eine Nacht": Nacht → Morgengrauen
+        night: { DEFAULT: "#0C0A14", 2: "#15101F", 3: "#211830" },
+        uv: "#5B4BFF", // Bühnenlicht aus den Fotos — nur als Lichtakzent
+        dawn: { DEFAULT: "#F6D8CB", 2: "#EFC0AE", ink: "#1D1220" },
+        freaky: "#FF5A1F", // aus dem FREAKY-Logo
         // Hero-palette accents for colourful headings
         acid: "#a3e635", // lime
         bubble: "#e879f9", // fuchsia
@@ -57,6 +62,9 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
+        wide: ["var(--font-wide)", "system-ui", "sans-serif"],
+        text: ["var(--font-text)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
         container: "80rem", // 1280px

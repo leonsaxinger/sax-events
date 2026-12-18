@@ -113,3 +113,37 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================================================
+   REDESIGN v2 — "Eine Nacht mit SAX"
+   ===================================================================== */
+@layer components {
+  /* Anybody width cuts — condensed vs. expanded is the type personality */
+  .wd-50 { font-variation-settings: "wdth" 50; }
+  .wd-75 { font-variation-settings: "wdth" 75; }
+  .wd-100 { font-variation-settings: "wdth" 100; }
+  .wd-125 { font-variation-settings: "wdth" 125; }
+  .wd-150 { font-variation-settings: "wdth" 150; }
+
+  .wrap-v2 {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:pl-20 lg:pr-12;
+  }
+
+  .label-v2 {
+    @apply font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em];
+  }
+
+  /* Ticket-Stub: Primär-CTAs bekommen die gestanzten Kerben eines
+     Eintrittstickets links und rechts. */
+  .ticket {
+    -webkit-mask:
+      radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+  }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}

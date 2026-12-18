@@ -1,36 +1,33 @@
-import Navbar from "@/components/Navbar";
-import { HeroSection01 } from "@/components/ui/hero-01";
-import Problem from "@/components/Problem";
-import Stats from "@/components/Stats";
-import Partners from "@/components/Partners";
-import EventsJar from "@/components/EventsJar";
-import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
-import Instagram from "@/components/Instagram";
-import Faq from "@/components/Faq";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import Ticker from "@/components/Ticker";
+import Nav from "@/components/v2/Nav";
+import NightClock from "@/components/v2/NightClock";
+import Hero from "@/components/v2/Hero";
+import Why from "@/components/v2/Why";
+import Numbers from "@/components/v2/Numbers";
+import Formats from "@/components/v2/Formats";
+import Lineup from "@/components/v2/Lineup";
+import Gallery from "@/components/v2/Gallery";
+import Insta from "@/components/v2/Insta";
+import FaqChat from "@/components/v2/FaqChat";
+import Dawn from "@/components/v2/Dawn";
 
+/* Redesign v2 — die Startseite als eine Nacht: 22:00 Einlass bis
+   Morgengrauen beim Kontakt. Inhalte kommen unverändert aus data/site.ts. */
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <div className="overflow-x-clip bg-night font-text">
+      <Nav />
+      <NightClock />
       <main>
-        <HeroSection01 />
-        <Problem />
-        <Stats />
-        <Partners />
-        <Ticker text="Next Generation Partying" bg="bg-accent" fg="text-ink" />
-        <EventsJar />
-        <Services />
-        <Ticker text="Echte Momente · Keine Inszenierung" bg="bg-acid" fg="text-ink" speed="slow" />
+        <Hero />
+        <Why />
+        <Numbers />
+        <Formats />
+        <Lineup />
         <Gallery />
-        <Instagram />
-        <Faq />
-        <Contact />
+        <Insta />
+        <FaqChat />
       </main>
-      <Footer />
-    </>
+      <Dawn />
+    </div>
   );
 }

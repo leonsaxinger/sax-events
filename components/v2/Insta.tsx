@@ -14,7 +14,7 @@ const tiles = [
 export default function Insta() {
   const url = site.socials.instagram;
   return (
-    <section id="instagram" data-slot="Story" className="relative bg-night py-20 sm:py-28">
+    <section id="instagram" data-slot="Story" className="relative bg-night py-28 sm:py-40">
       <div className="wrap-v2 grid gap-12 lg:grid-cols-12 lg:items-center">
         <Reveal className="lg:col-span-5">
           <p className="label-v2 flex items-center gap-2 text-accent">

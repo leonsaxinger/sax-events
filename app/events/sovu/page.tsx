@@ -64,7 +64,7 @@ export default function SovuPage() {
         </section>
 
         {/* Was SOVU ausmacht */}
-        <section style={{ backgroundColor: "#F6E6C6", color: INK }} className="py-20 sm:py-28">
+        <section style={{ backgroundColor: "#F6E6C6", color: INK }} className="py-28 sm:py-40">
           <div className="wrap-v2">
             <Reveal>
               <p className="label-v2" style={{ color: EMBER }}>Das Format</p>
@@ -87,7 +87,7 @@ export default function SovuPage() {
           const s = phaseStyle[i];
           const flip = i % 2 === 1;
           return (
-            <section key={p.label} className="relative overflow-hidden py-24 sm:py-32" style={{ background: s.bg, color: s.fg }}>
+            <section key={p.label} className="relative overflow-hidden py-32 sm:py-44" style={{ background: s.bg, color: s.fg }}>
               <div className="wrap-v2 relative z-10 grid items-center gap-10 lg:grid-cols-12">
                 <Reveal className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

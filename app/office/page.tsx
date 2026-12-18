@@ -97,7 +97,7 @@ export default function OfficePage() {
         </section>
 
         {/* Räume */}
-        <section className="wrap-v2 py-24 sm:py-32">
+        <section className="wrap-v2 py-32 sm:py-44">
           <Reveal>
             <p className="label-v2 text-accent-deep">Die Räume</p>
             <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Alles unter einem Dach.</h2>
@@ -141,7 +141,7 @@ export default function OfficePage() {
         <OfficeForm />
 
         {/* Standort */}
-        <section className="wrap-v2 pb-24 sm:pb-32">
+        <section className="wrap-v2 pb-32 sm:pb-44">
           <div className="grid gap-10 border-t border-night/15 pt-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <p className="label-v2 text-accent-deep">Standort</p>

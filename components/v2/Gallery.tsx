@@ -38,7 +38,7 @@ export default function Gallery() {
   }, [open, step]);
 
   return (
-    <section id="galerie" data-slot="Peak" className="relative bg-night py-20 sm:py-28">
+    <section id="galerie" data-slot="Peak" className="relative bg-night py-28 sm:py-40">
       {/* Laufband */}
       <div className="overflow-hidden border-y border-white/10 py-4" aria-hidden>
         <div className="flex w-max animate-marquee-slow whitespace-nowrap motion-reduce:animate-none">

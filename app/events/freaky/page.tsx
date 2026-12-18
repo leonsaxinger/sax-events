@@ -76,7 +76,7 @@ export default function FreakyPage() {
         </section>
 
         {/* Was ist FREAKY + Zahlen */}
-        <section className="wrap-v2 py-24 sm:py-36">
+        <section className="wrap-v2 py-32 sm:py-48">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="min-w-0 lg:col-span-6">
               <p className="label-v2 text-freaky">Was ist FREAKY?</p>
@@ -99,7 +99,7 @@ export default function FreakyPage() {
         </section>
 
         {/* Free Specials — Getränkekarte */}
-        <section className="relative border-y border-white/10 bg-[#0d0806] py-24 sm:py-32">
+        <section className="relative border-y border-white/10 bg-[#0d0806] py-32 sm:py-44">
           <div className="wrap-v2 grid gap-14 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <Reveal>
@@ -128,7 +128,7 @@ export default function FreakyPage() {
         </section>
 
         {/* Highlights */}
-        <section className="wrap-v2 py-24 sm:py-32">
+        <section className="wrap-v2 py-32 sm:py-44">
           <Reveal>
             <p className="label-v2 text-freaky">Highlights</p>
             <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Das macht FREAKY aus.</h2>
@@ -144,7 +144,7 @@ export default function FreakyPage() {
         </section>
 
         {/* Aftermovie */}
-        <section className="wrap-v2 pb-24 sm:pb-32">
+        <section className="wrap-v2 pb-32 sm:pb-44">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <p className="label-v2 text-freaky">Aftermovie</p>
@@ -165,7 +165,7 @@ export default function FreakyPage() {
         </section>
 
         {/* Partner-Clubs — Tourplakat */}
-        <section className="border-t border-white/10 py-24 sm:py-32">
+        <section className="border-t border-white/10 py-32 sm:py-44">
           <div className="wrap-v2">
             <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
@@ -191,31 +191,35 @@ export default function FreakyPage() {
           </div>
         </section>
 
-        {/* Flyer-Wand */}
-        <section className="pb-24 sm:pb-32">
+        {/* Flyer-Stapel (aus Entwurf 2) */}
+        <section className="pb-32 sm:pb-44">
           <div className="wrap-v2">
             <Reveal>
-              <p className="label-v2 text-freaky">Aus dem Feed</p>
-              <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Jede Edition, ihr eigener Flyer.</h2>
+              <h2 className="font-wide text-5xl font-black leading-[0.9] sm:text-7xl">
+                Jede Edition, <span className="font-serif font-normal normal-case italic text-freaky">ihr Flyer.</span>
+              </h2>
             </Reveal>
-          </div>
-          <div className="scrollbar-none mt-12 flex snap-x gap-3 overflow-x-auto px-5 sm:px-8 lg:pl-20">
-            {freaky.flyers.map((f, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={f.src}
-                src={f.src}
-                alt={f.alt}
-                loading="lazy"
-                className={`aspect-[4/5] w-[64vw] shrink-0 snap-start rounded-[1.25rem] object-cover sm:w-[19rem] ${i % 2 ? "sm:mt-10" : ""}`}
-              />
-            ))}
-            <div className="w-6 shrink-0" />
+            <div className="group mt-16 flex justify-center">
+              {freaky.flyers.map((f, i, all) => {
+                const d = i - (all.length - 1) / 2;
+                return (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={f.src}
+                    src={f.src}
+                    alt={f.alt}
+                    loading="lazy"
+                    className="-mx-10 aspect-[4/5] w-[38vw] max-w-[15rem] rounded-xl object-cover shadow-2xl transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:-mx-14 group-hover:mx-1 group-hover:!rotate-0"
+                    style={{ transform: `rotate(${d * 6}deg) translateY(${Math.abs(d) * 12}px)`, zIndex: 10 - Math.abs(Math.round(d)) }}
+                  />
+                );
+              })}
+            </div>
           </div>
         </section>
 
         {/* Galerie */}
-        <section className="wrap-v2 pb-24 sm:pb-32">
+        <section className="wrap-v2 pb-32 sm:pb-44">
           <Reveal>
             <p className="label-v2 text-freaky">Impressionen</p>
             <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">So sieht FREAKY aus.</h2>

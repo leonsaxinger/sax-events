@@ -34,7 +34,7 @@ export default function OfficeForm() {
   };
 
   return (
-    <section id="anfrage" className="py-24 sm:py-32">
+    <section id="anfrage" className="py-32 sm:py-44">
       <div className="wrap-v2 grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="label-v2 text-accent">Verfügbarkeit anfragen</p>

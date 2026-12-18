@@ -14,7 +14,7 @@ export const processSteps: Step[] = [
 
 /* Kurzfassung für die Startseite — vier Schritte */
 export const processShort: Step[] = [
-  { title: "Anfrage", text: "Kurz per WhatsApp oder über „Nacht bauen“ — Antwort meist in wenigen Stunden." },
+  { title: "Anfrage", text: "Kurz per WhatsApp oder Formular — Antwort meist in wenigen Stunden." },
   { title: "Konzept & Content", text: "Format, Look und rund 10 Creatives vorab." },
   { title: "Promo", text: "100+ Posts auf Instagram & TikTok." },
   { title: "Die Nacht", text: "Showacts, Crew, Animation — alles aus einer Hand." },

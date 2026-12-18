@@ -66,7 +66,7 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        wide: ["var(--font-wide)", "system-ui", "sans-serif"],
+        wide: ["var(--font-poster)", "Impact", "sans-serif"], // Kombi: Plakatschrift aus Entwurf 2
         text: ["var(--font-text)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
         poster: ["var(--font-poster)", "Impact", "sans-serif"],

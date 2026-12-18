@@ -7,7 +7,7 @@ import Vinyl from "./Vinyl";
 /* ------------------------------------------------------------------ */
 /* Manifest — Siebdruck-Pink, das Problem in einem Satz                */
 /* ------------------------------------------------------------------ */
-export function Manifest() {
+export function Manifest({ answer = true, teamHref = `${BASE}/team` }: { answer?: boolean; teamHref?: string } = {}) {
   return (
     <>
       <section className="halftone relative overflow-hidden bg-pink py-32 text-pink-ink sm:py-48">
@@ -26,17 +26,17 @@ export function Manifest() {
       </section>
 
       {/* Die Antwort — ruhig, viel Luft */}
-      <section className="bg-tar py-32 text-white sm:py-48">
+      {answer && <section className="bg-tar py-32 text-white sm:py-48">
         <div className="wrap-e2 text-center">
           <Reveal>
             <p className="font-serif text-5xl italic leading-tight sm:text-7xl lg:text-8xl">{nightlife.solutionHeading}</p>
             <p className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-white/70">{nightlife.solutionBody}</p>
-            <a href={`${BASE}/team`} className="group mt-12 inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-4 text-sm font-bold hover:border-white">
+            <a href={teamHref} className="group mt-12 inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-4 text-sm font-bold hover:border-white">
               Von jung für jung — unser Team <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Reveal>
         </div>
-      </section>
+      </section>}
     </>
   );
 }
@@ -44,7 +44,7 @@ export function Manifest() {
 /* ------------------------------------------------------------------ */
 /* Formate als Gig-Poster, leicht schief an die Wand geklebt           */
 /* ------------------------------------------------------------------ */
-export function PosterWall() {
+export function PosterWall({ freakyHref = `${BASE}/freaky`, sovuHref = `${BASE}/sovu` }: { freakyHref?: string; sovuHref?: string } = {}) {
   return (
     <section className="relative overflow-hidden bg-[#141416] py-32 text-white sm:py-48">
       <div className="wrap-e2">
@@ -56,7 +56,7 @@ export function PosterWall() {
 
         <div className="mt-20 grid gap-8 md:grid-cols-3 md:gap-6">
           {/* FREAKY */}
-          <a href={`${BASE}/freaky`} className="group block -rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]">
+          <a href={freakyHref} className="group block -rotate-2 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02]">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-black shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/v2/freaky/l1.jpg" alt="FREAKY Crowd" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" />
@@ -70,7 +70,7 @@ export function PosterWall() {
             </div>
           </a>
           {/* SOVU */}
-          <a href={`${BASE}/sovu`} className="group block rotate-1 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:mt-16">
+          <a href={sovuHref} className="group block rotate-1 transition-transform duration-500 hover:rotate-0 hover:scale-[1.02] md:mt-16">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-sunset-paper shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/v2/sovu/s10.jpg" alt="SOVU Open Air" loading="lazy" className="absolute inset-x-4 top-4 h-[62%] w-[calc(100%-2rem)] rounded-xl object-cover" />

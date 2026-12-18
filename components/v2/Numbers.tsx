@@ -22,7 +22,7 @@ export default function Numbers() {
   const active = useInView(ref, { once: true, margin: "-120px" });
 
   return (
-    <section id="zahlen" data-slot="Reichweite" className="relative bg-night pb-24 sm:pb-32">
+    <section id="zahlen" data-slot="Reichweite" className="relative bg-night pb-32 sm:pb-44">
       <div className="wrap-v2">
         <div className="flex flex-col justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-baseline">
           <p className="label-v2 text-accent">Reichweite, die spricht</p>

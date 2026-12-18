@@ -65,13 +65,13 @@ export default function FaqChat() {
   const open = faqs.map((_, i) => i).filter((i) => !asked.includes(i));
 
   return (
-    <section id="faq" data-slot="Fragen" className="relative bg-night py-24 sm:py-36">
+    <section id="faq" data-slot="Fragen" className="relative bg-night py-32 sm:py-48">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="wrap-v2 grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="label-v2 text-accent">FAQ</p>
           <h2 className="mt-5 font-wide text-5xl font-black leading-[0.9] text-white wd-125 sm:text-7xl">
-            Kurz erklärt.
+            Kurz <span className="font-serif font-normal normal-case italic text-accent">erklärt.</span>
           </h2>
           <p className="mt-5 max-w-xs font-text text-lg text-white/70">
             Noch Fragen offen? Schreib uns einfach direkt.

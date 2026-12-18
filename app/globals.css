@@ -214,3 +214,9 @@ html.lenis body {
     .strip-up, .strip-up-slow { animation: none; }
   }
 }
+
+/* Kombi (Entwurf 1 + Schrift aus Entwurf 2): die Plakatschrift steht in Versalien */
+@layer components {
+  .font-wide { text-transform: uppercase; letter-spacing: 0.005em; }
+  .font-wide .font-serif, .font-serif.normal-case { text-transform: none; }
+}

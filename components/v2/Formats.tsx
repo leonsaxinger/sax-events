@@ -15,7 +15,7 @@ export default function Formats() {
   const sv = jars.find((j) => j.name === "SOVU")!;
 
   return (
-    <section id="konzepte" data-slot="Formate" className="relative bg-night py-24 sm:py-36">
+    <section id="konzepte" data-slot="Formate" className="relative bg-night py-32 sm:py-48">
       <div className="wrap-v2">
         <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

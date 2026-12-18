@@ -84,7 +84,7 @@ export default function TeamPage() {
         </section>
 
         {/* Bereiche als Abspann */}
-        <section className="wrap-v2 py-24 sm:py-36">
+        <section className="wrap-v2 py-32 sm:py-48">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="label-v2 text-accent">Wie wir aufgestellt sind</p>
             <h2 className="mt-4 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Drei Bereiche, ein Ziel.</h2>
@@ -110,7 +110,7 @@ export default function TeamPage() {
         </section>
 
         {/* Mitmachen */}
-        <section className="wrap-v2 pb-24 sm:pb-32">
+        <section className="wrap-v2 pb-32 sm:pb-44">
           <Reveal className="grid gap-8 border-t border-white/15 pt-10 lg:grid-cols-12 lg:items-end">
             <h2 className="font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl lg:col-span-7">
               Willst du <span className="text-accent">Teil vom Team</span> werden?

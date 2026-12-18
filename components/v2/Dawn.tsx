@@ -68,7 +68,7 @@ export default function Dawn() {
         <div className="wrap-v2">
           <p className="label-v2 text-accent-deep">Kontakt</p>
           <h2 className="mt-5 max-w-6xl font-wide text-[11vw] font-black leading-[0.92] wd-100 sm:text-7xl lg:text-[6.5rem]">
-            Lass uns deine Nacht <span className="text-accent wd-75 sm:wd-125">unvergesslich</span> machen.
+            Lass uns deine Nacht <span className="font-serif font-normal normal-case italic text-accent">unvergesslich</span> machen.
           </h2>
         </div>
         <div className="wrap-v2 mt-12 grid gap-16 lg:mt-20 lg:grid-cols-12">

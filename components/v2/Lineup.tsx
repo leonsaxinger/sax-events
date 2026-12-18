@@ -9,7 +9,7 @@ const cuts = ["wd-150", "wd-50", "wd-125", "wd-75"];
 
 export default function Lineup() {
   return (
-    <section id="leistungen" data-slot="Line-up" className="relative overflow-hidden bg-night-2 py-24 sm:py-36">
+    <section id="leistungen" data-slot="Line-up" className="relative overflow-hidden bg-night-2 py-32 sm:py-48">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl"

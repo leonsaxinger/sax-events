@@ -1,4 +1,4 @@
-import { Anton, Space_Grotesk, Anybody, Schibsted_Grotesk, Martian_Mono } from "next/font/google";
+import { Anton, Space_Grotesk, Anybody, Plus_Jakarta_Sans, Martian_Mono } from "next/font/google";
 
 // Display face — loud, condensed, high-impact. Built for shouty party
 // headlines like "NEXT GENERATION PARTYING". Single weight (400) by design.
@@ -30,7 +30,7 @@ export const wide = Anybody({
   display: "swap",
 });
 
-export const text = Schibsted_Grotesk({
+export const text = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-text",
   display: "swap",

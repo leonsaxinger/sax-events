@@ -3,12 +3,12 @@ import Reveal from "@/components/Reveal";
 import { ArrowRight, Instagram } from "@/components/Icons";
 
 const tiles = [
-  "/images/p-freaky-1.jpg",
-  "/images/p-uni-2.jpg",
-  "/images/p-freaky-4.jpg",
-  "/images/p-uni-5.jpg",
-  "/images/p-freaky-6.jpg",
-  "/images/p-uni-3.jpg",
+  "/images/v2/freaky/l1.jpg",
+  "/images/v2/sovu/s4.jpg",
+  "/images/v2/freaky/m4.jpg",
+  "/images/v2/freaky/l6.jpg",
+  "/images/v2/sovu/s8.jpg",
+  "/images/v2/freaky/l8.jpg",
 ];
 
 export default function Insta() {

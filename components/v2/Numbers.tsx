@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { partners, site, stats } from "@/data/site";
-import PartnerItem from "@/components/PartnerItem";
 import { ArrowRight, Instagram } from "@/components/Icons";
 
 function Count({ to, decimals, active }: { to: number; decimals: number; active: boolean }) {
@@ -59,9 +58,9 @@ export default function Numbers() {
 
           <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
             <span className="label-v2 text-white/50">Unsere Partner</span>
-            {partners.map((p) => (
-              <PartnerItem key={p.name} name={p.name} logo={p.logo} mode={p.mode} />
-            ))}
+            <span className="font-wide text-xl font-bold text-white wd-100 sm:text-2xl">
+              {partners.map((p) => p.name).join(" · ")}
+            </span>
           </div>
         </div>
       </div>

@@ -14,16 +14,16 @@ export const metadata: Metadata = {
 const waLink = `https://wa.me/${site.contact.whatsapp}`;
 
 /* SOVU läuft umgekehrt zur Startseite: vom hellen Nachmittag in die Nacht.
-   Die Sonne (Kreis) sinkt von Abschnitt zu Abschnitt. */
+   die Hintergrundfarbe wird von Abschnitt zu Abschnitt dunkler. */
 const CREAM = "#F7EFE1";
 const INK = "#2B2118";
 const EMBER = "#C2410C";
 
 const phaseStyle = [
-  { bg: "linear-gradient(180deg,#F7EFE1,#F6E6C6)", fg: INK, mute: "rgba(43,33,24,0.72)", acc: EMBER, sun: "8%" },
-  { bg: "linear-gradient(180deg,#F6E6C6,#F4B860)", fg: INK, mute: "rgba(43,33,24,0.78)", acc: "#9A3412", sun: "34%" },
-  { bg: "linear-gradient(180deg,#F4B860,#C2410C 55%,#6E2A63)", fg: "#fff", mute: "rgba(255,255,255,0.85)", acc: "#FFE0B0", sun: "62%" },
-  { bg: "linear-gradient(180deg,#6E2A63,#1A0A24 60%,#0C0A14)", fg: "#fff", mute: "rgba(255,255,255,0.75)", acc: "#FF8A4C", sun: "96%" },
+  { bg: "linear-gradient(180deg,#F7EFE1,#F6E6C6)", fg: INK, mute: "rgba(43,33,24,0.72)", acc: EMBER },
+  { bg: "linear-gradient(180deg,#F6E6C6,#F4B860)", fg: INK, mute: "rgba(43,33,24,0.78)", acc: "#9A3412" },
+  { bg: "linear-gradient(180deg,#F4B860,#C2410C 55%,#6E2A63)", fg: "#fff", mute: "rgba(255,255,255,0.85)", acc: "#FFE0B0" },
+  { bg: "linear-gradient(180deg,#6E2A63,#1A0A24 60%,#0C0A14)", fg: "#fff", mute: "rgba(255,255,255,0.75)", acc: "#FF8A4C" },
 ];
 
 export default function SovuPage() {
@@ -33,12 +33,8 @@ export default function SovuPage() {
       <main>
         {/* Hero */}
         <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden" style={{ backgroundColor: CREAM, color: INK }}>
-          <div
-            aria-hidden
-            className="pointer-events-none absolute right-[-12vw] top-[10vh] h-[62vw] w-[62vw] rounded-full sm:right-[-6vw] sm:h-[38rem] sm:w-[38rem]"
-            style={{ background: "radial-gradient(circle at 40% 40%, #FFB347, #FF7A3D 55%, #E2553A)" }}
-          />
-          <div className="wrap-v2 relative z-10 pb-12 pt-32 sm:pb-16">
+          <div className="wrap-v2 relative z-10 grid items-end gap-10 pb-12 pt-32 sm:pb-16 lg:grid-cols-12">
+           <div className="lg:col-span-7">
             <h1>
               <span className="sr-only">{sovu.name}</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -61,6 +57,9 @@ export default function SovuPage() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
+           </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/v2/sovu/s1.jpg" alt="SOVU am Nachmittag" className="aspect-[4/5] w-full rounded-[1.75rem] object-cover lg:col-span-5" />
           </div>
         </section>
 
@@ -89,15 +88,6 @@ export default function SovuPage() {
           const flip = i % 2 === 1;
           return (
             <section key={p.label} className="relative overflow-hidden py-24 sm:py-32" style={{ background: s.bg, color: s.fg }}>
-              <div
-                aria-hidden
-                className={`pointer-events-none absolute h-40 w-40 rounded-full sm:h-64 sm:w-64 ${flip ? "left-[6vw]" : "right-[6vw]"}`}
-                style={{
-                  top: s.sun,
-                  background: i === 3 ? "radial-gradient(circle, #F7EFE1 0%, #D9C9B0 60%, transparent 62%)" : "radial-gradient(circle, #FFB347, #FF7A3D)",
-                  opacity: i === 3 ? 0.3 : 0.9,
-                }}
-              />
               <div className="wrap-v2 relative z-10 grid items-center gap-10 lg:grid-cols-12">
                 <Reveal className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -122,7 +112,7 @@ export default function SovuPage() {
                 <h2 className="mt-5 font-wide text-5xl font-black leading-[0.9] wd-100 sm:text-7xl">So fühlt sich SOVU an.</h2>
               </div>
             </Reveal>
-            <div className="mt-12 columns-2 gap-3 lg:columns-4">
+            <div className="mt-12 columns-2 gap-3 lg:columns-3">
               {sovu.gallery.map((src, i) => (
                 <Reveal key={src} delay={(i % 4) * 0.05} className="mb-3 break-inside-avoid">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

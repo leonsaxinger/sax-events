@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/v2/Nav";
 import Footer from "@/components/v2/Footer";
+import FitText from "@/components/v2/FitText";
 import Reveal from "@/components/Reveal";
 import { ArrowRight, Instagram as InstagramIcon } from "@/components/Icons";
 import { freaky } from "@/data/site";
@@ -49,14 +50,14 @@ export default function FreakyPage() {
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black" />
           <div className="wrap-v2 relative z-10 pb-12 pt-32 sm:pb-16">
-            <h1>
-              <span className="sr-only">FREAKY</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo/freaky-logo.png" alt="" className="-ml-[4%] w-[min(46rem,100%)]" />
+            <h1 className="font-wide font-black uppercase leading-[0.8] text-white">
+              <FitText className="wd-50" fallback="30vw">
+                FREAKY.
+              </FitText>
             </h1>
             <div className="mt-6 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
               <div>
-                <p className="font-wide text-3xl font-black wd-125 sm:text-5xl">{freaky.tagline}</p>
+                <p className="font-wide text-3xl font-black uppercase text-freaky wd-75 sm:text-5xl">{freaky.tagline}</p>
                 <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">{freaky.hook}</p>
               </div>
               <div className="flex flex-wrap items-center gap-4">
@@ -77,16 +78,16 @@ export default function FreakyPage() {
         {/* Was ist FREAKY + Zahlen */}
         <section className="wrap-v2 py-24 sm:py-36">
           <div className="grid gap-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-6">
+            <Reveal className="min-w-0 lg:col-span-6">
               <p className="label-v2 text-freaky">Was ist FREAKY?</p>
               <h2 className="mt-5 font-wide text-5xl font-black leading-[0.9] wd-75 sm:text-7xl">Mehr als eine Party.</h2>
               <p className="mt-6 text-lg leading-relaxed text-white/75 sm:text-xl">{freaky.intro}</p>
               <p className="mt-6 font-wide text-2xl font-bold text-freaky wd-125">{freaky.claim}</p>
             </Reveal>
-            <div className="lg:col-span-5 lg:col-start-8">
+            <div className="min-w-0 lg:col-span-5 lg:col-start-8">
               {freaky.stats.map((s, i) => (
                 <Reveal key={s.label} delay={i * 0.08} className="flex items-baseline justify-between gap-4 border-t border-white/15 py-5 last:border-b">
-                  <span className="font-wide text-6xl font-black leading-none wd-125 sm:text-7xl">
+                  <span className="whitespace-nowrap font-wide text-[13vw] font-black leading-none wd-100 sm:text-7xl sm:wd-125">
                     {nf.format(s.to)}
                     <span className="text-freaky">{s.suffix}</span>
                   </span>
@@ -121,7 +122,7 @@ export default function FreakyPage() {
             </div>
             <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/p-freaky-10.jpg" alt="FREAKY Free Specials" loading="lazy" className="aspect-[4/5] w-full rotate-[1.5deg] rounded-[1.25rem] object-cover" />
+              <img src="/images/v2/freaky/l2.jpg" alt="FREAKY Free Specials" loading="lazy" className="aspect-[4/5] w-full rotate-[1.5deg] rounded-[1.25rem] object-cover" />
             </Reveal>
           </div>
         </section>
@@ -235,20 +236,20 @@ export default function FreakyPage() {
         </section>
 
         {/* Schluss */}
-        <section className="relative overflow-hidden bg-freaky py-24 text-black sm:py-32">
+        <section className="relative overflow-hidden border-t border-white/10 bg-black py-24 text-white sm:py-32">
           <div className="wrap-v2 text-center">
             <Reveal>
-              <h2 className="font-wide text-[15vw] font-black uppercase leading-[0.85] wd-125 sm:text-[9rem]">
+              <h2 className="font-wide text-[17vw] font-black uppercase leading-[0.85] wd-50 sm:text-[10rem]">
                 Let&apos;s Go
                 <br />
-                Freaky.
+                <span className="text-freaky">Freaky.</span>
               </h2>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
                 <a
                   href={freaky.ticketUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ticket group inline-flex items-center gap-3 bg-black px-8 py-4 font-semibold text-white transition-colors hover:bg-accent"
+                  className="ticket group inline-flex items-center gap-3 bg-freaky px-8 py-4 font-semibold text-black transition-colors hover:bg-white"
                 >
                   Tickets sichern
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -257,7 +258,7 @@ export default function FreakyPage() {
                   href={freaky.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border-b border-black/50 pb-1 font-semibold"
+                  className="inline-flex items-center gap-2 border-b border-white/40 pb-1 font-semibold hover:border-freaky hover:text-freaky"
                 >
                   <InstagramIcon className="h-4 w-4" />@{freaky.instagramHandle}
                 </a>

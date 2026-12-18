@@ -33,19 +33,10 @@ export const navLinks = [
   { label: "Kontakt", href: "/#kontakt" },
 ];
 
-// ---- Partner / Sponsoren (Marquee) ----------------------------------
-// invert: true => dunkles Logo wird per CSS zu Weiß gedreht (für dunklen BG).
-// mode: "white" => Logo wird zu reinem Weiß gefärbt; "natural" => unverändert.
-// Silberpfeil: aktuell ohne Logo (gelieferte Datei hat hellen Hintergrund) ->
-// zeigt Schriftzug. TODO: transparentes/weißes Silberpfeil-PNG unter
-// public/partners/silberpfeil.png ablegen, dann logo wieder setzen.
+// ---- Partner (nur als Text genannt, keine Logos) --------------------
 export const partners = [
-  { name: "City Beats", logo: "/partners/citybeats.svg", mode: "white" as const },
-  { name: "Empire", logo: "/partners/empire.png", mode: "natural" as const },
-  // Datei fehlt aktuell -> zeigt Schriftzug; sobald public/partners/silberpfeil.png
-  // (transparent/weiß) abgelegt ist, erscheint automatisch das Logo.
-  { name: "Silberpfeil", logo: "/partners/silberpfeil.png", mode: "white" as const },
-  { name: "Drip Likör", logo: "/partners/drip.png", mode: "white" as const },
+  { name: "City Beats", logo: "", mode: "white" as const },
+  { name: "Empire", logo: "", mode: "white" as const },
 ];
 
 // ---- "Warum wir" — Nachtleben-Problem & Antwort ----------------------
@@ -54,7 +45,7 @@ export const nightlife = {
   heading: "Europas Nachtleben",
   headingAccent: "wird leiser.",
   body: "Das Clubsterben ist fast nicht zu übersehen. Die neue Generation braucht neue, moderne und ansprechende Eventformate — keine Partys von der Stange.",
-  image: "/images/p-uni-2.jpg",
+  image: "/images/v2/freaky/l7.jpg",
   points: [
     { title: "Clubs verschwinden", text: "Quer durch Europa schließen Locations schneller, als neue entstehen." },
     { title: "Feiern wird beliebig", text: "Überall dieselbe Playlist, dieselbe Deko, dasselbe Gefühl von nichts." },
@@ -90,8 +81,8 @@ export const jars = [
     href: "/events/freaky",
     cta: "FREAKY ansehen",
     available: true,
-    video: "/videos/freaky-1.mp4",
-    poster: "/images/freaky-1-poster.jpg",
+    video: "/videos/freaky-showacts.mp4",
+    poster: "/images/freaky-showacts-poster.jpg",
     coverGradient: "",
     accent: "#E0218A",
   },
@@ -106,7 +97,7 @@ export const jars = [
     cta: "SOVU ansehen",
     available: true,
     video: "",
-    poster: "/images/sovu/party-1.jpg",
+    poster: "/images/v2/sovu/s10.jpg",
     coverGradient:
       "linear-gradient(135deg, #0a1a3a 0%, #1d4ed8 45%, #fb923c 80%, #fb7185 100%)",
     accent: "#FF7A3D",
@@ -153,7 +144,7 @@ export const freaky = {
   aftermovie: "/videos/aftermovie.mp4",
   aftermoviePoster: "/images/aftermovie-poster.jpg",
   stats: [
-    { to: 1000, decimals: 0, suffix: "+", label: "Besucher pro Edition" },
+    { to: 10000, decimals: 0, suffix: "+", label: "Besucher insgesamt" },
     { to: 3000, decimals: 0, suffix: "", label: "Community" },
     { to: 6, decimals: 0, suffix: "", label: "Partner-Clubs" },
   ],
@@ -173,17 +164,18 @@ export const freaky = {
     "Eventhouse Freilassing",
   ],
   gallery: [
-    "/images/v2/freaky/f3.jpg",
-    "/images/v2/freaky/f8.jpg",
-    "/images/p-freaky-8.jpg",
-    "/images/v2/freaky/f9.jpg",
-    "/images/v2/freaky/f2.jpg",
-    "/images/p-freaky-1.jpg",
-    "/images/v2/freaky/f7.jpg",
-    "/images/v2/freaky/f10.jpg",
+    "/images/v2/freaky/l1.jpg",
+    "/images/v2/freaky/m2.jpg",
+    "/images/v2/freaky/l5.jpg",
+    "/images/v2/freaky/l3.jpg",
+    "/images/v2/freaky/l8.jpg",
+    "/images/v2/freaky/m4.jpg",
+    "/images/v2/freaky/l6.jpg",
+    "/images/v2/freaky/m1.jpg",
   ],
   // Flyer & Key Visuals vergangener Editionen (echte Grafiken)
   flyers: [
+    { src: "/images/v2/flyer/p9.jpg", alt: "FREAKY im Luma Munich" },
     { src: "/images/v2/flyer/p1.jpg", alt: "FREAKY im Empire St. Martin" },
     { src: "/images/v2/flyer/p2.jpg", alt: "FREAKY im Eventhouse Freilassing" },
     { src: "/images/v2/flyer/p3.jpg", alt: "FREAKY in der Eventfabrik Graz" },
@@ -201,7 +193,7 @@ export const sovu = {
   tagline: "Day-to-Night Open Air",
   intro:
     "SOVU ist unser Day-to-Night Open Air: entspannt am Nachmittag mit Sonne, guten Drinks und feinen House-Vibes — bis aus der goldenen Stunde ein stimmungsvoller, ruhiger Abend wird. Kein lauter Rummel, sondern ein gepflegtes Open Air für alle, die guten Sound und gute Gesellschaft schätzen.",
-  keyVisual: "/images/v2/sovu/key.jpg",
+  keyVisual: "/images/v2/sovu/s12.jpg",
   // Was das Format ausmacht
   pillars: [
     { label: "Sound", value: "House · Electronic", text: "Feine elektronische Musik in moderater Lautstärke — zum Zuhören, Reden und Tanzen." },
@@ -211,9 +203,9 @@ export const sovu = {
   ],
   // Der Verlauf — ohne Uhrzeiten, als Stimmungsbogen.
   phases: [
-    { label: "Day Vibe", title: "Ankommen.", text: "Sonne, kühle Drinks und ruhige House-Beats. Ein entspannter Nachmittag, bei dem alle ankommen.", img: "/images/v2/sovu/s1.jpg" },
-    { label: "Aperitivo", title: "Drinks & gute Gesellschaft.", text: "Aperitivo an der Bar, feine Elektronik und gute Leute — genussvoll und gesellig, nie hektisch.", img: "/images/v2/sovu/s6.jpg" },
-    { label: "Sunset", title: "Die goldene Stunde.", text: "Wenn die Sonne sinkt, wird die Musik wärmer und der Moment magisch — der Höhepunkt des Tages.", img: "/images/sovu/party-1.jpg" },
+    { label: "Day Vibe", title: "Ankommen.", text: "Sonne, kühle Drinks und ruhige House-Beats. Ein entspannter Nachmittag, bei dem alle ankommen.", img: "/images/v2/sovu/s2.jpg" },
+    { label: "Aperitivo", title: "Drinks & gute Gesellschaft.", text: "Aperitivo an der Bar, feine Elektronik und gute Leute — genussvoll und gesellig, nie hektisch.", img: "/images/v2/sovu/s5.jpg" },
+    { label: "Sunset", title: "Die goldene Stunde.", text: "Wenn die Sonne sinkt, wird die Musik wärmer und der Moment magisch — der Höhepunkt des Tages.", img: "/images/v2/sovu/s6.jpg" },
     { label: "Ausklang", title: "Ruhiger Ausklang.", text: "Warme Lichter, entspannter Sound — und zum späteren Abend fahren wir die Lautstärke bewusst zurück.", img: "/images/v2/sovu/s9.jpg" },
   ],
   // Sicherheits- & Organisationsstandard — gilt für jede SOVU-Location.
@@ -234,14 +226,12 @@ export const sovu = {
     "Behördlich sauber angemeldet — alle Auflagen werden erfüllt.",
   ],
   gallery: [
-    "/images/v2/sovu/s3.jpg",
     "/images/v2/sovu/s8.jpg",
     "/images/v2/sovu/s4.jpg",
     "/images/v2/sovu/s11.jpg",
-    "/images/v2/sovu/s5.jpg",
-    "/images/v2/sovu/s12.jpg",
-    "/images/v2/sovu/s7.jpg",
+    "/images/v2/sovu/s3.jpg",
     "/images/v2/sovu/s10.jpg",
+    "/images/v2/sovu/s7.jpg",
   ],
 };
 
@@ -330,28 +320,18 @@ export const office = {
 
 // ---- Galerie (echte Fotos, Mix aus FREAKY + universell) --------------
 // feature: true => tile spans 2x2 (hero tiles in the bento grid).
-export const gallery = [
-  { src: "/images/v2/freaky/f1.jpg", alt: "FREAKY Bühne", feature: true },
-  { src: "/images/p-freaky-2.jpg", alt: "FREAKY Moment" },
+export const gallery: { src: string; alt: string; feature?: boolean }[] = [
+  { src: "/images/v2/freaky/l1.jpg", alt: "FREAKY Crowd" },
+  { src: "/images/v2/freaky/m1.jpg", alt: "Live-Act auf der Bühne" },
   { src: "/images/v2/sovu/s10.jpg", alt: "SOVU Open Air" },
-  { src: "/images/p-uni-1.jpg", alt: "Crowd auf der Tanzfläche" },
-  { src: "/images/v2/freaky/f6.jpg", alt: "Showact auf der Bühne" },
-  { src: "/images/p-freaky-5.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/freaky/l3.jpg", alt: "Crowd" },
+  { src: "/images/v2/freaky/l2.jpg", alt: "FREAKY Free Specials" },
+  { src: "/images/v2/freaky/m4.jpg", alt: "Bühne mit Lasern" },
   { src: "/images/v2/sovu/s2.jpg", alt: "SOVU am Nachmittag" },
-  { src: "/images/p-uni-5.jpg", alt: "Party", feature: true },
-  { src: "/images/v2/freaky/f9.jpg", alt: "Performance in der Crowd" },
-  { src: "/images/p-freaky-7.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/freaky/l7.jpg", alt: "Volle Tanzfläche" },
+  { src: "/images/v2/freaky/l5.jpg", alt: "Shots in die Crowd" },
   { src: "/images/v2/sovu/s11.jpg", alt: "SOVU am Abend" },
-  { src: "/images/p-uni-6.jpg", alt: "Nacht" },
+  { src: "/images/v2/freaky/l6.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/freaky/m3.jpg", alt: "Live-Act" },
 ];
 
-// ---- Weitere Events (Key Visuals aus dem SAX-Archiv) ------------------
-export const moreEvents = [
-  { src: "/images/v2/events/e1.jpg", alt: "Crash Out" },
-  { src: "/images/v2/events/e4.jpg", alt: "Juni geht steil" },
-  { src: "/images/v2/events/e5.jpg", alt: "Nachsitzen" },
-  { src: "/images/v2/events/e6.jpg", alt: "Pipifein" },
-  { src: "/images/v2/events/e2.jpg", alt: "Dreams" },
-  { src: "/images/v2/events/e7.jpg", alt: "Viral Vibes" },
-  { src: "/images/v2/events/e8.jpg", alt: "Beataly" },
-];

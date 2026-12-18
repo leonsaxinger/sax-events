@@ -147,3 +147,70 @@ html.lenis body {
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 }
+
+/* =====================================================================
+   ENTWURF 2 — "Poster-Druck"
+   ===================================================================== */
+@layer components {
+  .wrap-e2 {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
+  }
+  .tag-e2 {
+    @apply font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em];
+  }
+  /* Rasterpunkte wie beim Siebdruck */
+  .halftone {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 1.2px);
+    background-size: 6px 6px;
+  }
+  /* DJ-Crossfader */
+  .fader {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+  }
+  .fader:active { cursor: grabbing; }
+  .fader::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .fader::-moz-range-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .fader::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -21px;
+    width: 30px;
+    height: 48px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #d9d9d9, #fff 45%, #bdbdbd);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    background-image: linear-gradient(#111, #111), linear-gradient(90deg, #d9d9d9, #fff 45%, #bdbdbd);
+    background-size: 2px 70%, 100% 100%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+  }
+  .fader::-moz-range-thumb {
+    width: 30px;
+    height: 48px;
+    border: 0;
+    border-radius: 6px;
+    background-image: linear-gradient(#111, #111), linear-gradient(90deg, #d9d9d9, #fff 45%, #bdbdbd);
+    background-size: 2px 70%, 100% 100%;
+    background-position: center, center;
+    background-repeat: no-repeat;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  }
+  @keyframes strip-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  .strip-up { animation: strip-up 40s linear infinite; }
+  .strip-up-slow { animation: strip-up 60s linear infinite; }
+  .strip-pause:hover .strip-up,
+  .strip-pause:hover .strip-up-slow { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .strip-up, .strip-up-slow { animation: none; }
+  }
+}

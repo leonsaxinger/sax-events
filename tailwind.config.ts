@@ -26,6 +26,10 @@ const config: Config = {
         uv: "#5B4BFF", // Bühnenlicht aus den Fotos — nur als Lichtakzent
         dawn: { DEFAULT: "#F6D8CB", 2: "#EFC0AE", ink: "#1D1220" },
         freaky: "#FF5A1F", // aus dem FREAKY-Logo
+        // Entwurf 2 — Poster-Druck
+        pink: { DEFAULT: "#E0218A", ink: "#1A0410" },
+        tar: "#0E0E10",
+        sunset: { DEFAULT: "#FF7A3D", ink: "#2B1206", paper: "#FBE3CF" },
         // Hero-palette accents for colourful headings
         acid: "#a3e635", // lime
         bubble: "#e879f9", // fuchsia
@@ -65,6 +69,8 @@ const config: Config = {
         wide: ["var(--font-wide)", "system-ui", "sans-serif"],
         text: ["var(--font-text)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        poster: ["var(--font-poster)", "Impact", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       maxWidth: {
         container: "80rem", // 1280px

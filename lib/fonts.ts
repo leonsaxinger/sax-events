@@ -1,4 +1,4 @@
-import { Anton, Space_Grotesk, Anybody, Plus_Jakarta_Sans, Martian_Mono } from "next/font/google";
+import { Anton, Space_Grotesk, Anybody, Plus_Jakarta_Sans, Martian_Mono, Big_Shoulders, Instrument_Serif } from "next/font/google";
 
 // Display face — loud, condensed, high-impact. Built for shouty party
 // headlines like "NEXT GENERATION PARTYING". Single weight (400) by design.
@@ -39,5 +39,21 @@ export const text = Plus_Jakarta_Sans({
 export const mono = Martian_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+/* ---- Entwurf 2 ("Poster-Druck") -------------------------------------- */
+export const poster = Big_Shoulders({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-poster",
+  display: "swap",
+});
+
+export const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-serif",
   display: "swap",
 });

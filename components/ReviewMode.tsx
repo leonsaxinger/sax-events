@@ -276,6 +276,12 @@ export default function ReviewMode() {
 
       {/* Bedienleiste */}
       <div className="fixed bottom-4 right-4 z-[9999] flex items-center gap-2">
+        <a
+          href={page.startsWith("/entwurf-2") ? "/" : "/entwurf-2"}
+          className="rounded-full bg-white px-4 py-3 text-sm font-semibold text-[#111] shadow-xl"
+        >
+          {page.startsWith("/entwurf-2") ? "← Entwurf 1" : "Entwurf 2 →"}
+        </a>
         {active && <span className="hidden rounded-full bg-black/80 px-3 py-2 text-xs text-white sm:block">Element anklicken · Esc beendet</span>}
         <button
           type="button"

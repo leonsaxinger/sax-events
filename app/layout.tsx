@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { display, body, wide, text, mono } from "@/lib/fonts";
+import { display, body, wide, text, mono, poster, serif } from "@/lib/fonts";
 import { site } from "@/data/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
@@ -47,7 +47,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${display.variable} ${body.variable} ${wide.variable} ${text.variable} ${mono.variable}`}>
+    <html lang="de" className={`${display.variable} ${body.variable} ${wide.variable} ${text.variable} ${mono.variable} ${poster.variable} ${serif.variable}`}>
       <body className="overflow-x-hidden">
         <Preloader />
         <SmoothScroll />

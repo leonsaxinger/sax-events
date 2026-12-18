@@ -10,7 +10,6 @@ import { useEffect, useState } from "react";
  */
 const START = 22 * 60; // 22:00
 const SPAN = 7 * 60 + 30; // bis 05:30
-const HOURS = [22, 23, 0, 1, 2, 3, 4, 5];
 
 function fmt(min: number) {
   const m = Math.round(min) % (24 * 60);
@@ -53,26 +52,6 @@ export default function NightClock() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-40 text-white mix-blend-difference">
-      {/* Desktop-Leiste */}
-      <div className="absolute bottom-[14vh] left-6 top-[22vh] hidden w-10 lg:block">
-        <div className="absolute bottom-0 left-[5px] top-0 w-px bg-white/25" />
-        {HOURS.map((h) => {
-          const at = (((h < 12 ? h + 24 : h) * 60 - START) / SPAN) * 100;
-          return (
-            <div key={h} className="absolute left-0 flex items-center gap-2" style={{ top: `${at}%` }}>
-              <span className="h-px w-[11px] bg-white/50" />
-              <span className="font-mono text-[0.55rem] text-white/50">{String(h).padStart(2, "0")}</span>
-            </div>
-          );
-        })}
-        <div
-          className="absolute left-0 flex -translate-y-1/2 items-center gap-2"
-          style={{ top: `${p * 100}%` }}
-        >
-          <span className="h-[11px] w-[11px] rounded-full bg-white" />
-        </div>
-      </div>
-
       {/* Uhr */}
       <div className="absolute right-[5.25rem] top-[1.45rem] flex items-baseline gap-3 md:hidden">
         <span className="font-mono text-[0.72rem] font-medium tabular-nums">{time}</span>

@@ -100,7 +100,7 @@ export const jars = [
     logo: "",
     tagline: "Outdoor · Day to Night.",
     description:
-      "Entspanntes Open Air am See — von der Nachmittagssonne bis zur goldenen Stunde.",
+      "Entspanntes Open Air — von der Nachmittagssonne bis zur goldenen Stunde.",
     tags: ["Open Air", "Summer", "Day to Night"],
     href: "/events/sovu",
     cta: "SOVU ansehen",
@@ -173,94 +173,75 @@ export const freaky = {
     "Eventhouse Freilassing",
   ],
   gallery: [
+    "/images/v2/freaky/f3.jpg",
+    "/images/v2/freaky/f8.jpg",
     "/images/p-freaky-8.jpg",
+    "/images/v2/freaky/f9.jpg",
+    "/images/v2/freaky/f2.jpg",
     "/images/p-freaky-1.jpg",
-    "/images/p-freaky-9.jpg",
-    "/images/p-freaky-3.jpg",
-    "/images/p-freaky-10.jpg",
-    "/images/p-freaky-5.jpg",
-    "/images/p-freaky-6.jpg",
-    "/images/p-freaky-7.jpg",
+    "/images/v2/freaky/f7.jpg",
+    "/images/v2/freaky/f10.jpg",
+  ],
+  // Flyer & Key Visuals vergangener Editionen (echte Grafiken)
+  flyers: [
+    { src: "/images/v2/flyer/p1.jpg", alt: "FREAKY im Empire St. Martin" },
+    { src: "/images/v2/flyer/p2.jpg", alt: "FREAKY im Eventhouse Freilassing" },
+    { src: "/images/v2/flyer/p3.jpg", alt: "FREAKY in der Eventfabrik Graz" },
+    { src: "/images/v2/flyer/p6.jpg", alt: "FREAKY Specials" },
+    { src: "/images/v2/flyer/p4.jpg", alt: "FREAKY in der Eventfabrik Niklasdorf" },
+    { src: "/images/v2/flyer/p8.jpg", alt: "FREAKY Newcomer-Contest" },
   ],
 };
 
-// ---- SOVU (Day-to-Night Open-Air am Oedter See, Traun) ---------------
-// Entspanntes Elektro/House-Event, 16–24 Uhr, ruhiger Vibe, Publikum 20–50.
-// Die Seite dient auch als seriöse Konzept-Vorlage (Kapazität, Sicherheit,
-// Anrainer-Rücksicht) — deshalb der Sicherheits-/Organisationsteil.
+// ---- SOVU (Day-to-Night Open Air — als Eventformat) ------------------
+// Universell beschrieben: kein fester Ort, keine Uhrzeiten, kein Termin.
+// SOVU ist ein Format, das an passende Outdoor-Locations kommt.
 export const sovu = {
   name: "SOVU",
   tagline: "Day-to-Night Open Air",
-  location: "Oedter See · Traun",
-  dateLabel: "14. August 2026",
-  dateNote: "in Planung",
-  timeLabel: "16:00 – 24:00 Uhr",
   intro:
-    "SOVU ist unser Day-to-Night Open Air am Oedter See in Traun: entspannt am Nachmittag mit Sonne, guten Drinks und feinen House-Vibes — bis aus der goldenen Stunde ein stimmungsvoller, ruhiger Abend wird. Kein lauter Rummel, sondern ein gepflegtes Open Air für alle, die guten Sound und gute Gesellschaft schätzen.",
-  // Schnelle Fakten zum Überblick
-  facts: [
-    { label: "Termin", value: "14. Aug 2026" },
-    { label: "Zeit", value: "16 – 24 Uhr" },
-    { label: "Ort", value: "Oedter See · Traun" },
-    { label: "Musik", value: "House · Electronic" },
-    { label: "Publikum", value: "20 – 50 Jahre" },
-    { label: "Kapazität", value: "max. 300" },
+    "SOVU ist unser Day-to-Night Open Air: entspannt am Nachmittag mit Sonne, guten Drinks und feinen House-Vibes — bis aus der goldenen Stunde ein stimmungsvoller, ruhiger Abend wird. Kein lauter Rummel, sondern ein gepflegtes Open Air für alle, die guten Sound und gute Gesellschaft schätzen.",
+  keyVisual: "/images/v2/sovu/key.jpg",
+  // Was das Format ausmacht
+  pillars: [
+    { label: "Sound", value: "House · Electronic", text: "Feine elektronische Musik in moderater Lautstärke — zum Zuhören, Reden und Tanzen." },
+    { label: "Publikum", value: "20 – 50 Jahre", text: "Ein gemischtes, entspanntes Publikum, das gute Gesellschaft sucht statt Vollgas." },
+    { label: "Setting", value: "Outdoor", text: "Grünflächen, Wasser, Terrassen — SOVU kommt dorthin, wo der Sonnenuntergang wirkt." },
+    { label: "Vibe", value: "Day to Night", text: "Vom Nachmittag bis in den Abend — der Moment des Übergangs ist das Herz des Formats." },
   ],
-  // Der Tagesverlauf — entspannt, ruhig, kein Vollgas.
+  // Der Verlauf — ohne Uhrzeiten, als Stimmungsbogen.
   phases: [
-    {
-      no: "01",
-      time: "ab 16 Uhr",
-      label: "Day Vibe",
-      title: "Ankommen am See.",
-      text: "Sonne am Wasser, kühle Drinks und ruhige House-Beats. Ein entspannter Nachmittag, bei dem alle ankommen.",
-    },
-    {
-      no: "02",
-      time: "Früher Abend",
-      label: "Aperitivo",
-      title: "Drinks & gute Gesellschaft.",
-      text: "Aperitivo an der Bar, feine Elektronik und gute Leute — genussvoll und gesellig, nie hektisch.",
-      img: "/images/sovu/party-2.jpg",
-    },
-    {
-      no: "03",
-      time: "Goldene Stunde",
-      label: "Sunset",
-      title: "Die goldene Stunde.",
-      text: "Wenn die Sonne über dem Oedter See sinkt, wird die Musik wärmer und der Moment magisch — der Höhepunkt des Abends.",
-      img: "/images/sovu/party-1.jpg",
-    },
-    {
-      no: "04",
-      time: "bis 24 Uhr",
-      label: "Ausklang",
-      title: "Ruhiger Ausklang.",
-      text: "Warme Lichter, entspannter Sound — und zum späteren Abend fahren wir die Lautstärke bewusst zurück. Um Mitternacht ist Schluss.",
-    },
+    { label: "Day Vibe", title: "Ankommen.", text: "Sonne, kühle Drinks und ruhige House-Beats. Ein entspannter Nachmittag, bei dem alle ankommen.", img: "/images/v2/sovu/s1.jpg" },
+    { label: "Aperitivo", title: "Drinks & gute Gesellschaft.", text: "Aperitivo an der Bar, feine Elektronik und gute Leute — genussvoll und gesellig, nie hektisch.", img: "/images/v2/sovu/s6.jpg" },
+    { label: "Sunset", title: "Die goldene Stunde.", text: "Wenn die Sonne sinkt, wird die Musik wärmer und der Moment magisch — der Höhepunkt des Tages.", img: "/images/sovu/party-1.jpg" },
+    { label: "Ausklang", title: "Ruhiger Ausklang.", text: "Warme Lichter, entspannter Sound — und zum späteren Abend fahren wir die Lautstärke bewusst zurück.", img: "/images/v2/sovu/s9.jpg" },
   ],
-  // Sicherheits- & Organisationskonzept (schön aufbereitet für die Seite).
+  // Sicherheits- & Organisationsstandard — gilt für jede SOVU-Location.
   safety: [
-    { title: "Begrenzte Kapazität", text: "Max. 300 Gäste, gezählter Einlass — kein Überfüllen." },
-    { title: "Zwei Ein- & Ausgänge", text: "Getrennte Zu- und Abgänge, jederzeit freie Fluchtwege." },
-    { title: "Umzäuntes Gelände", text: "Klar abgegrenzter, kontrollierter Partybereich." },
-    { title: "Sanitäranlagen", text: "Öffentliche Toiletten direkt am Gelände." },
-    { title: "Fester Stromanschluss", text: "Starkstrom-Anschluss statt lauter Generatoren." },
+    { title: "Begrenzte Kapazität", text: "Gezählter Einlass, abgestimmt auf die Location — kein Überfüllen." },
+    { title: "Klare Ein- & Ausgänge", text: "Getrennte Zu- und Abgänge, jederzeit freie Fluchtwege." },
+    { title: "Abgegrenztes Gelände", text: "Klar abgegrenzter, kontrollierter Partybereich." },
+    { title: "Sanitär & Infrastruktur", text: "Sanitäranlagen und Versorgung direkt am Gelände." },
+    { title: "Fester Strom", text: "Festanschluss statt lauter Generatoren, wo immer möglich." },
     { title: "Security & Ersthelfer", text: "Geschultes Ordnerpersonal und Erste Hilfe vor Ort." },
   ],
-  // Rücksicht auf Anrainer & Natur — der Kern des Lärmschutz-Konzepts.
+  // Rücksicht auf Anrainer & Natur
   neighbours: [
-    "Ende um 24:00 Uhr — pünktlich Schluss.",
+    "Klare Endzeit — pünktlich Schluss.",
     "Lautstärke wird zum Abend hin schrittweise reduziert.",
     "Entspanntes Genre (House / Electronic) in moderater Lautstärke.",
-    "Beschallung bewusst von der Wohnbebauung weg ausgerichtet.",
-    "Weitläufige Grünfläche am See — mit Abstand & Parkplätzen.",
+    "Beschallung bewusst von Wohnbebauung weg ausgerichtet.",
+    "Behördlich sauber angemeldet — alle Auflagen werden erfüllt.",
   ],
-  process: [
-    { no: "01", title: "Anmeldung & Auflagen", text: "Behördlich sauber angemeldet — alle Auflagen werden erfüllt." },
-    { no: "02", title: "Aufbau & Sicherheit", text: "Umzäunung, zwei Ein-/Ausgänge, Sanitär, Strom, Security & Erste Hilfe stehen bereit." },
-    { no: "03", title: "Einlass & Bar", text: "Eintritt mit Ausweiskontrolle, verantwortungsvoller Ausschank, entspanntes Publikum." },
-    { no: "04", title: "Event-Tag · 16–24 Uhr", text: "Von der Nachmittagssonne bis zum ruhigen Ausklang um Mitternacht — durchgängig betreut." },
+  gallery: [
+    "/images/v2/sovu/s3.jpg",
+    "/images/v2/sovu/s8.jpg",
+    "/images/v2/sovu/s4.jpg",
+    "/images/v2/sovu/s11.jpg",
+    "/images/v2/sovu/s5.jpg",
+    "/images/v2/sovu/s12.jpg",
+    "/images/v2/sovu/s7.jpg",
+    "/images/v2/sovu/s10.jpg",
   ],
 };
 
@@ -350,14 +331,27 @@ export const office = {
 // ---- Galerie (echte Fotos, Mix aus FREAKY + universell) --------------
 // feature: true => tile spans 2x2 (hero tiles in the bento grid).
 export const gallery = [
-  { src: "/images/p-freaky-2.jpg", alt: "FREAKY Moment", feature: true },
+  { src: "/images/v2/freaky/f1.jpg", alt: "FREAKY Bühne", feature: true },
+  { src: "/images/p-freaky-2.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/sovu/s10.jpg", alt: "SOVU Open Air" },
   { src: "/images/p-uni-1.jpg", alt: "Crowd auf der Tanzfläche" },
+  { src: "/images/v2/freaky/f6.jpg", alt: "Showact auf der Bühne" },
   { src: "/images/p-freaky-5.jpg", alt: "FREAKY Moment" },
-  { src: "/images/p-uni-3.jpg", alt: "Nacht" },
-  { src: "/images/p-freaky-7.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/sovu/s2.jpg", alt: "SOVU am Nachmittag" },
   { src: "/images/p-uni-5.jpg", alt: "Party", feature: true },
-  { src: "/images/p-freaky-8.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/freaky/f9.jpg", alt: "Performance in der Crowd" },
+  { src: "/images/p-freaky-7.jpg", alt: "FREAKY Moment" },
+  { src: "/images/v2/sovu/s11.jpg", alt: "SOVU am Abend" },
   { src: "/images/p-uni-6.jpg", alt: "Nacht" },
-  { src: "/images/p-freaky-3.jpg", alt: "FREAKY Moment" },
-  { src: "/images/p-uni-2.jpg", alt: "Crowd" },
+];
+
+// ---- Weitere Events (Key Visuals aus dem SAX-Archiv) ------------------
+export const moreEvents = [
+  { src: "/images/v2/events/e1.jpg", alt: "Crash Out" },
+  { src: "/images/v2/events/e4.jpg", alt: "Juni geht steil" },
+  { src: "/images/v2/events/e5.jpg", alt: "Nachsitzen" },
+  { src: "/images/v2/events/e6.jpg", alt: "Pipifein" },
+  { src: "/images/v2/events/e2.jpg", alt: "Dreams" },
+  { src: "/images/v2/events/e7.jpg", alt: "Viral Vibes" },
+  { src: "/images/v2/events/e8.jpg", alt: "Beataly" },
 ];

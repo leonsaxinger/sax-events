@@ -42,7 +42,7 @@ export default function OfficePage() {
           </Reveal>
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <div className="aspect-[4/3] overflow-hidden bg-night/10">
+              <div className="aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-night/10">
                 <SmartImg src="/images/office/hero.jpg" alt="SAX Creative Space" className="h-full w-full object-cover" />
               </div>
             </Reveal>
@@ -78,7 +78,7 @@ export default function OfficePage() {
           <div className="wrap-v2 grid gap-12 lg:grid-cols-12 lg:items-center">
             <Reveal className="grid grid-cols-2 gap-2 lg:col-span-6">
               {office.creative.images.map((src, i) => (
-                <div key={src} className={`overflow-hidden ${i ? "mt-12 aspect-[3/4]" : "aspect-[3/4]"}`}>
+                <div key={src} className={`overflow-hidden rounded-[1.25rem] ${i ? "mt-12 aspect-[3/4]" : "aspect-[3/4]"}`}>
                   <SmartImg src={src} alt={`${office.creative.title} ${i + 1}`} className="h-full w-full object-cover" />
                 </div>
               ))}
@@ -107,7 +107,7 @@ export default function OfficePage() {
               const Icon = roomIcons[room.icon] ?? Monitor;
               return (
                 <Reveal key={room.title} delay={(i % 2) * 0.1} className={`group ${i % 2 ? "sm:mt-20" : ""}`}>
-                  <div className="aspect-[16/11] overflow-hidden bg-night/10">
+                  <div className="aspect-[16/11] overflow-hidden rounded-[1.25rem] bg-night/10">
                     <SmartImg src={room.img} alt={room.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   </div>
                   <h3 className="mt-5 flex items-center gap-3 font-wide text-2xl font-bold wd-100">
@@ -130,7 +130,7 @@ export default function OfficePage() {
           <div className="mt-12 grid grid-cols-2 gap-2 lg:grid-cols-3">
             {office.gallery.map((src, i) => (
               <Reveal key={src} delay={(i % 3) * 0.06} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
-                <div className={`h-full overflow-hidden bg-night/10 ${i === 0 ? "aspect-[16/10] lg:aspect-auto" : "aspect-[4/3]"}`}>
+                <div className={`h-full overflow-hidden rounded-[1.25rem] bg-night/10 ${i === 0 ? "aspect-[16/10] lg:aspect-auto" : "aspect-[4/3]"}`}>
                   <SmartImg src={src} alt="Creative Space" className="h-full w-full object-cover" />
                 </div>
               </Reveal>
@@ -154,7 +154,7 @@ export default function OfficePage() {
               </a>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-7">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden rounded-[1.25rem]">
                 <iframe
                   title="Standort SAX Creative Space"
                   src={`https://www.google.com/maps?q=${encodeURIComponent(office.mapsQuery)}&output=embed`}

@@ -42,7 +42,7 @@ export default function TeamPage() {
         <section className="wrap-v2 pb-20 sm:pb-28">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-6">
-              <div className="relative aspect-[4/5] overflow-hidden bg-night-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-night-3">
                 <SmartImg src={team.leadsImg} alt="Leon & Lia" className="h-full w-full object-cover" />
               </div>
             </Reveal>
@@ -68,13 +68,13 @@ export default function TeamPage() {
         </section>
 
         {/* Gruppenbild */}
-        <section>
-          <Reveal className="relative">
+        <section className="wrap-v2">
+          <Reveal className="relative overflow-hidden rounded-[1.75rem]">
             <div className="relative aspect-[4/5] w-full bg-night-3 sm:aspect-[16/8]">
               <SmartImg src={team.groupImg} alt="Das ganze SAX-Events Team" className="h-full w-full object-cover" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/10 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/10 to-transparent" />
             </div>
-            <div className="wrap-v2 absolute inset-x-0 bottom-0 pb-8 sm:pb-12">
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
               <h2 className="font-wide text-5xl font-black uppercase leading-[0.9] wd-125 sm:text-8xl">Die ganze Crew.</h2>
               <p className="mt-3 max-w-xl text-white/75">
                 Management, Content & Performer — das Team, das jeden Event trägt.

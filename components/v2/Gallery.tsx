@@ -80,7 +80,7 @@ export default function Gallery() {
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`Foto vergrößern: ${img.alt}`}
-            className={`group relative shrink-0 snap-start overflow-hidden ${heights[i % heights.length]} min-h-[16rem] aspect-[2/3]`}
+            className={`group relative shrink-0 snap-start overflow-hidden rounded-[1.25rem] ${heights[i % heights.length]} min-h-[16rem] aspect-[2/3]`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -106,7 +106,7 @@ export default function Gallery() {
           <img
             src={gallery[open].src}
             alt={gallery[open].alt}
-            className="max-h-[88vh] max-w-full object-contain"
+            className="max-h-[88vh] max-w-full rounded-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
           <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-6 text-white" onClick={(e) => e.stopPropagation()}>

@@ -121,7 +121,7 @@ export default function FreakyPage() {
             </div>
             <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/p-freaky-10.jpg" alt="FREAKY Free Specials" loading="lazy" className="aspect-[4/5] w-full rotate-[1.5deg] object-cover" />
+              <img src="/images/p-freaky-10.jpg" alt="FREAKY Free Specials" loading="lazy" className="aspect-[4/5] w-full rotate-[1.5deg] rounded-[1.25rem] object-cover" />
             </Reveal>
           </div>
         </section>
@@ -190,6 +190,29 @@ export default function FreakyPage() {
           </div>
         </section>
 
+        {/* Flyer-Wand */}
+        <section className="pb-24 sm:pb-32">
+          <div className="wrap-v2">
+            <Reveal>
+              <p className="label-v2 text-freaky">Aus dem Feed</p>
+              <h2 className="mt-5 font-wide text-4xl font-black leading-[0.95] wd-100 sm:text-6xl">Jede Edition, ihr eigener Flyer.</h2>
+            </Reveal>
+          </div>
+          <div className="scrollbar-none mt-12 flex snap-x gap-3 overflow-x-auto px-5 sm:px-8 lg:pl-20">
+            {freaky.flyers.map((f, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={f.src}
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className={`aspect-[4/5] w-[64vw] shrink-0 snap-start rounded-[1.25rem] object-cover sm:w-[19rem] ${i % 2 ? "sm:mt-10" : ""}`}
+              />
+            ))}
+            <div className="w-6 shrink-0" />
+          </div>
+        </section>
+
         {/* Galerie */}
         <section className="wrap-v2 pb-24 sm:pb-32">
           <Reveal>
@@ -204,7 +227,7 @@ export default function FreakyPage() {
                   src={src}
                   alt="FREAKY"
                   loading="lazy"
-                  className={`w-full object-cover ${i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"}`}
+                  className={`w-full rounded-[1.25rem] object-cover ${i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"}`}
                 />
               </Reveal>
             ))}

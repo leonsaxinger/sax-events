@@ -62,7 +62,7 @@ export default function Why() {
               src={nightlife.image}
               alt="Crowd bei einem SAX-Event"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] w-full rounded-[1.25rem] object-cover"
             />
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:pb-4 lg:pl-4">

@@ -45,7 +45,7 @@ export default function Insta() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`@${site.instagramHandle} auf Instagram`}
-                className="group relative block aspect-[4/5] overflow-hidden"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-xl"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />

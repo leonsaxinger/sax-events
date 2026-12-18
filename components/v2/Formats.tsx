@@ -1,7 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { jars, jarsIntro, sovu } from "@/data/site";
+import { jars, jarsIntro, moreEvents } from "@/data/site";
 import Reveal from "@/components/Reveal";
 import { ArrowRight } from "@/components/Icons";
 
@@ -32,7 +32,7 @@ export default function Formats() {
 
         {/* FREAKY */}
         <Reveal className="mt-16 sm:mt-24">
-          <article className="grid overflow-hidden border border-white/10 bg-black md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <article className="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-black md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <a href={freaky.href} className="relative block aspect-[9/14] md:aspect-auto md:min-h-[38rem]" aria-label={freaky.cta}>
               {reduce || !freaky.video ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -95,7 +95,7 @@ export default function Formats() {
               </div>
               <div className="flex flex-col items-start gap-5 lg:items-end">
                 <p className="label-v2 text-[#FFC9A3]">
-                  {sovu.dateLabel} · {sovu.location} · {sovu.dateNote}
+                  {sv.tags.join(" · ")}
                 </p>
                 <span className="inline-flex items-center gap-3 rounded-full bg-[#FFC9A3] px-6 py-3 font-text font-semibold text-[#1a0b14] transition-colors group-hover:bg-white">
                   {sv.cta}
@@ -105,6 +105,26 @@ export default function Formats() {
             </div>
           </a>
         </Reveal>
+        {/* Weitere Events */}
+        <Reveal className="mt-20 sm:mt-28">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h3 className="font-wide text-3xl font-black wd-100 sm:text-4xl">Und noch mehr Nächte.</h3>
+            <p className="max-w-sm text-white/60">Key Visuals weiterer Events aus unserem Archiv.</p>
+          </div>
+        </Reveal>
+      </div>
+      <div className="scrollbar-none mt-8 flex snap-x gap-3 overflow-x-auto px-5 sm:px-8 lg:pl-20">
+        {moreEvents.map((e) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={e.src}
+            src={e.src}
+            alt={e.alt}
+            loading="lazy"
+            className="aspect-[4/5] w-[62vw] shrink-0 snap-start rounded-[1.25rem] object-cover sm:w-[17rem]"
+          />
+        ))}
+        <div className="w-6 shrink-0" />
       </div>
     </section>
   );
